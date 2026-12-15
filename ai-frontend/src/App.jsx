@@ -17,7 +17,7 @@ import educationModeIcon from "./assets/icons/education_mode.png";
 import devilModeIcon from "./assets/icons/devil_mode.png";
 import developerModeIcon from "./assets/icons/developer_mode.png";
 import attachFileIcon from "./assets/icons/attach-file.png";
-import logo from "./assets/garuda-logo-transparent.png";
+import logo from "./assets/icons/garuda-logo-transparent.png";
 
 const DARK = {
   bg: "#212121", text: "#ececec", subText: "#8e8ea0", dimText: "#4a4a5a",
