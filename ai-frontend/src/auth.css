@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+/* Garuda AI auth screen. Every rule is scoped to .ga-auth so nothing here
+   can leak into the chat UI (or be overridden by index.css). */
+.ga-auth {
+  --bg: #ffffff; --text: #17121f; --muted: #6b6478; --field: #f4f2f8; --border: #e2deea;
+  --accent: #8b3dff; --accent2: #b06bff; --err: #d93025; --ok: #1e8e3e; --card-shadow: 0 10px 40px rgba(60,20,120,.08);
+  --brand-a: #140a24; --brand-b: #2a1250;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px; line-height: 1.4; letter-spacing: normal; text-align: left;
+  background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+}
+.ga-auth[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #120d1c; --text: #f3effa; --muted: #a79fb8; --field: #1d1630; --border: #33294a;
+  --err: #ff7a70; --ok: #5bd17c; --card-shadow: none;
+}
+.ga-auth *, .ga-auth *::before, .ga-auth *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.ga-auth h1, .ga-auth h2 { color: inherit; font-weight: inherit; letter-spacing: normal; }
+
+.ga-auth .page { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; }
+
+/* ---------- Brand panel ---------- */
+.ga-auth .brand {
+  position: relative; overflow: hidden; color: #fff;
+  background: radial-gradient(900px 500px at 20% 10%, rgba(139,61,255,.35), transparent 60%),
+              radial-gradient(700px 500px at 90% 100%, rgba(0,190,255,.22), transparent 60%),
+              linear-gradient(160deg, var(--brand-a), var(--brand-b));
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 4rem clamp(2rem, 6vw, 5rem);
+}
+.ga-auth .brand::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%); pointer-events: none; }
+.ga-auth .brand > * { position: relative; z-index: 1; }
+.ga-auth .logo { width: clamp(150px, 22vw, 280px); height: auto; filter: drop-shadow(0 0 22px rgba(139,61,255,.55)) drop-shadow(0 0 40px rgba(0,190,255,.25)); animation: ga-float 6s ease-in-out infinite; }
+@keyframes ga-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.ga-auth .wordmark { margin-top: 1.5rem; font-size: .85rem; letter-spacing: .28em; text-transform: uppercase; color: #cdb8ff; font-weight: 600; }
+.ga-auth .headline { margin-top: .75rem; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
+.ga-auth .headline span { background: linear-gradient(90deg, #ffb347, #ff6a3d 40%, #b06bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ga-auth .tagline { margin-top: 1.1rem; max-width: 30rem; line-height: 1.6; color: #d9ccf0; font-size: 1.05rem; }
+.ga-auth .perks { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; }
+.ga-auth .perks li { font-size: .85rem; padding: .4rem .8rem; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #eee3ff; }
+
+/* ---------- Form panel ---------- */
+.ga-auth .panel { display: flex; align-items: center; justify-content: center; padding: 2rem 1.25rem; background: var(--bg); }
+.ga-auth .card { width: 100%; max-width: 400px; }
+.ga-auth .card h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; }
+.ga-auth .sub { margin-top: .4rem; color: var(--muted); }
+
+.ga-auth .google { margin-top: 1.75rem; width: 100%; height: 3rem; display: flex; align-items: center; justify-content: center; gap: .65rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s, transform .1s; }
+.ga-auth .google:hover { background: var(--field); }
+.ga-auth .google:active { transform: scale(.99); }
+.ga-auth .divider { display: flex; align-items: center; gap: .9rem; margin: 1.5rem 0; color: var(--muted); font-size: .85rem; }
+.ga-auth .divider::before, .ga-auth .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+.ga-auth .field { margin-bottom: 1.1rem; }
+.ga-auth .field label { display: block; margin-bottom: .45rem; font-size: .9rem; font-weight: 600; }
+.ga-auth .input-wrap { position: relative; }
+.ga-auth .field input { width: 100%; height: 3rem; padding: 0 1rem; font-size: 1rem; /* 16px stops iOS zoom */ color: var(--text); background: var(--field); border: 1.5px solid transparent; border-radius: 12px; transition: border-color .2s, box-shadow .2s, background .2s; }
+.ga-auth .field input::placeholder { color: var(--muted); opacity: .8; }
+.ga-auth .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(139,61,255,.18); background: var(--bg); }
+.ga-auth .field input[aria-invalid="true"] { border-color: var(--err); }
+.ga-auth .has-toggle input { padding-right: 4.5rem; }
+.ga-auth .toggle { position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); min-width: 44px; height: 2.4rem; padding: 0 .6rem; background: none; border: none; color: var(--accent); font-weight: 600; font-size: .9rem; cursor: pointer; border-radius: 8px; }
+.ga-auth .toggle:focus-visible, .ga-auth .link:focus-visible, .ga-auth .btn:focus-visible, .ga-auth .google:focus-visible { outline: 3px solid rgba(139,61,255,.5); outline-offset: 2px; }
+.ga-auth .err { display: block; margin-top: .35rem; font-size: .85rem; color: var(--err); }
+.ga-auth .banner { margin-bottom: 1rem; padding: .75rem 1rem; border-radius: 10px; background: rgba(217,48,37,.1); border: 1px solid var(--err); color: var(--err); font-size: .9rem; }
+
+.ga-auth .row { display: flex; justify-content: space-between; align-items: center; margin: -.2rem 0 1.4rem; font-size: .9rem; }
+.ga-auth .check { display: flex; align-items: center; gap: .5rem; color: var(--muted); cursor: pointer; }
+.ga-auth .check input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.ga-auth .link { color: var(--accent); font-weight: 600; text-decoration: none; background: none; border: none; font-size: inherit; cursor: pointer; }
+.ga-auth .link:hover { text-decoration: underline; }
+
+.ga-auth .btn { width: 100%; height: 3.1rem; display: flex; align-items: center; justify-content: center; gap: .6rem; border: none; border-radius: 12px; font-size: 1.02rem; font-weight: 700; color: #fff; cursor: pointer; background: linear-gradient(90deg, var(--accent2), var(--accent)); box-shadow: 0 8px 20px rgba(139,61,255,.3); transition: transform .1s, box-shadow .2s, opacity .2s; }
+.ga-auth .btn:hover { box-shadow: 0 10px 26px rgba(139,61,255,.42); }
+.ga-auth .btn:active { transform: scale(.99); }
+.ga-auth .btn:disabled { opacity: .7; cursor: not-allowed; }
+.ga-auth .spinner { width: 1.1rem; height: 1.1rem; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: ga-spin .7s linear infinite; }
+@keyframes ga-spin { to { transform: rotate(360deg); } }
+.ga-auth .foot { margin-top: 1.5rem; text-align: center; color: var(--muted); font-size: .95rem; }
+.ga-auth .success { margin-top: 1rem; text-align: center; color: var(--ok); font-weight: 600; }
+
+/* ---------- Tablet / phone: stack, compact brand header ---------- */
+@media (max-width: 900px) {
+  .ga-auth .page { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .ga-auth .brand { align-items: center; text-align: center; padding: 2rem 1.5rem 3.2rem; }
+  .ga-auth .logo { width: 120px; }
+  .ga-auth .wordmark { margin-top: 1rem; }
+  .ga-auth .headline { font-size: 1.7rem; }
+  .ga-auth .tagline, .ga-auth .perks { display: none; }
+  .ga-auth .panel { align-items: flex-start; padding: 0 1.25rem 2rem; }
+  .ga-auth .card { margin-top: -1.6rem; position: relative; background: var(--bg); border-radius: 22px; padding: 1.6rem 1.25rem 1.25rem; box-shadow: var(--card-shadow); border: 1px solid var(--border); }
+  .ga-auth .card h2 { font-size: 1.5rem; }
+}
+@media (min-width: 600px) and (max-width: 900px) { .ga-auth .card { max-width: 440px; margin-inline: auto; margin-top: -1.8rem; padding: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .ga-auth .logo, .ga-auth .spinner { animation: none; } }
+
+/* ---------- Sign-up wizard ---------- */
+@keyframes ga-inR { from { opacity: 0; transform: translateX(44px); } to { opacity: 1; transform: none; } }
+@keyframes ga-inL { from { opacity: 0; transform: translateX(-44px); } to { opacity: 1; transform: none; } }
+.ga-auth .view-enter { animation: ga-inL .4s cubic-bezier(.2,.8,.2,1); }
+.ga-auth .card.up { animation-name: ga-inR; }
+.ga-auth .slider { overflow: hidden; margin: 0 -6px; padding: 6px; }
+.ga-auth .slide.from-right { animation: ga-inR .38s cubic-bezier(.2,.8,.2,1); }
+.ga-auth .slide.from-left { animation: ga-inL .38s cubic-bezier(.2,.8,.2,1); }
+.ga-auth .topbar { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); }
+.ga-auth .back { min-width: 44px; height: 44px; margin-left: -.6rem; padding: 0 .6rem; display: flex; align-items: center; gap: .3rem; background: none; border: none; border-radius: 10px; color: var(--accent); font-weight: 600; font-size: .95rem; cursor: pointer; }
+.ga-auth .back:focus-visible { outline: 3px solid rgba(139,61,255,.5); outline-offset: 2px; }
+.ga-auth .progress { height: 6px; border-radius: 99px; background: var(--field); overflow: hidden; margin: .4rem 0 1.75rem; }
+.ga-auth .progress i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent2), var(--accent)); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+.ga-auth .q { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.ga-auth .q + .sub { margin-bottom: 1.4rem; }
+.ga-auth .meter { display: flex; gap: 4px; margin-top: .65rem; }
+.ga-auth .meter i { flex: 1; height: 4px; border-radius: 4px; background: var(--border); transition: background .25s; }
+.ga-auth .meter.s1 i:nth-child(-n+1) { background: var(--err); }
+.ga-auth .meter.s2 i:nth-child(-n+2) { background: #ff9f1a; }
+.ga-auth .meter.s3 i:nth-child(-n+3) { background: #d6b800; }
+.ga-auth .meter.s4 i:nth-child(-n+4) { background: var(--ok); }
+.ga-auth .meter-label { margin-top: .35rem; font-size: .8rem; color: var(--muted); }
+.ga-auth .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
+.ga-auth .chip { min-height: 44px; padding: 0 1.05rem; border-radius: 999px; border: 1.5px solid var(--border); background: var(--field); color: var(--text); font-size: .95rem; cursor: pointer; transition: border-color .2s, background .2s, transform .1s; }
+.ga-auth .chip:active { transform: scale(.97); }
+.ga-auth .chip[aria-pressed="true"] { border-color: var(--accent); background: rgba(139,61,255,.14); color: var(--accent); font-weight: 600; }
+.ga-auth .chip:focus-visible { outline: 3px solid rgba(139,61,255,.5); outline-offset: 2px; }
+.ga-auth .summary { margin: 1.2rem 0; padding: 1rem 1.1rem; border-radius: 12px; background: var(--field); line-height: 1.6; font-size: .95rem; }
+.ga-auth .summary b { font-weight: 700; }
+.ga-auth .skip { display: block; margin: 1rem auto 0; }
+.ga-auth .done { text-align: center; padding: 1rem 0; }
+.ga-auth .done .tick { width: 72px; height: 72px; margin: 0 auto 1.25rem; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 2rem; background: linear-gradient(135deg, var(--accent2), var(--accent)); box-shadow: 0 10px 28px rgba(139,61,255,.4); }
+.ga-auth .done .btn { margin-top: 1.5rem; }
+@media (prefers-reduced-motion: reduce) { .ga-auth .view-enter, .ga-auth .slide { animation: none !important; } }
+
+.ga-auth .google:disabled { opacity: .7; cursor: not-allowed; }
+.ga-auth .headline, .ga-auth .card h2, .ga-auth .q { font-family: 'Syne', 'Inter', system-ui, sans-serif; }
