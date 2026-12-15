@@ -1,190 +1,331 @@
-import { useState } from "react";
-import { supabase } from "./database";
+import { useState, useEffect } from "react";
+import "./auth.css";
+import * as db from "./database";
 
-function buildAuthCSS(t) {
-  return `
-    .auth-shell { min-height: 100vh; display: flex; background: ${t.bg}; transition: background 0.3s; }
-    .auth-panel { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: linear-gradient(160deg, #150a24 0%, #1f1035 55%, #2a1145 100%); }
-    .auth-panel-inner { position: relative; z-index: 2; text-align: left; padding: 48px; max-width: 420px; }
-    .auth-eyebrow { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #d8b4fe; opacity: 0.85; margin-bottom: 18px; }
-    .auth-headline { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; line-height: 1.12; color: #fdfaff; letter-spacing: -0.02em; margin-bottom: 16px; }
-    .auth-headline span { background: linear-gradient(90deg, #f5b942, #ab68ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .auth-sub { font-size: 15px; line-height: 1.65; color: #c7bbe0; max-width: 340px; }
-    .wingwrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1; opacity: 0.9; }
-    .wing-path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 2.2s cubic-bezier(.2,.7,.2,1) forwards; }
-    .wing-path.p2 { animation-delay: 0.15s; }
-    .wing-path.p3 { animation-delay: 0.3s; }
-    .wing-glow { animation: glow 4s ease-in-out infinite 2.4s; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes glow { 0%,100% { opacity: 0.35; } 50% { opacity: 0.7; } }
-    .auth-form-side { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px; }
-    .auth-card { width: 100%; max-width: 380px; animation: cardIn 0.5s cubic-bezier(.2,.8,.3,1) both; }
-    @keyframes cardIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-    .auth-card-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: ${t.text}; margin-bottom: 6px; transition: color 0.3s; }
-    .auth-card-sub { font-size: 13px; color: ${t.subText}; margin-bottom: 28px; }
-    .auth-google-btn { width: 100%; height: 46px; border-radius: 12px; border: 1px solid ${t.inputBorder}; background: ${t.bg}; color: ${t.text}; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.1s; }
-    .auth-google-btn:hover { background: ${t.inputBg}; border-color: ${t.inputHoverBorder}; }
-    .auth-google-btn:active { transform: scale(0.98); }
-    .auth-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: ${t.dimText}; font-size: 12px; }
-    .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: ${t.inputBorder}; }
-    .auth-field { margin-bottom: 14px; }
-    .auth-field label { display: block; font-size: 12px; color: ${t.subText}; margin-bottom: 6px; letter-spacing: 0.02em; }
-    .auth-field input { width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid ${t.inputBorder}; background: ${t.inputBg}; color: ${t.text}; font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s, background 0.3s; box-sizing: border-box; }
-    .auth-field input:focus { border-color: #ab68ff; }
-    .auth-submit { width: 100%; height: 46px; border-radius: 12px; border: none; background: linear-gradient(90deg, #ab68ff, #8b3cff); color: #fff; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.15s, transform 0.1s; }
-    .auth-submit:hover:not(:disabled) { opacity: 0.9; }
-    .auth-submit:active:not(:disabled) { transform: scale(0.98); }
-    .auth-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-    .auth-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; animation: spin 0.7s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .auth-toggle { text-align: center; font-size: 13px; color: ${t.subText}; margin-top: 22px; }
-    .auth-toggle button { background: none; border: none; color: #ab68ff; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; margin-left: 4px; }
-    .auth-toggle button:hover { text-decoration: underline; }
-    .auth-message { font-size: 13px; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; animation: msgIn 0.25s ease both; }
-    @keyframes msgIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-    .auth-message.error { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.25); }
-    .auth-message.info { background: rgba(16,163,127,0.1); color: #10a37f; border: 1px solid rgba(16,163,127,0.25); }
-    .auth-mobile-brand { display: none; }
-    @media (max-width: 900px) {
-      .auth-panel { display: none; }
-      .auth-form-side { padding: 24px; }
-      .auth-mobile-brand { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 28px; }
-      .auth-mobile-brand span:first-child { font-size: 26px; }
-      .auth-mobile-brand span:last-child { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: ${t.text}; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .wing-path { animation: none; stroke-dashoffset: 0; }
-      .wing-glow { animation: none; }
-      .auth-card { animation: none; }
-    }
-  `;
-}
+// Resolve the logo without a hard import: if the file is renamed or missing the
+// build still succeeds and the brand panel simply shows the wordmark.
+const logos = import.meta.glob("./assets/**/garuda-logo*.{png,svg,webp}", { eager: true, import: "default" });
+const logo = Object.values(logos)[0];
 
-function GoogleIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18">
-      <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.88 2.7-6.62z"/>
-      <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.95v2.33A9 9 0 0 0 9 18z"/>
-      <path fill="#FBBC05" d="M3.95 10.7A5.4 5.4 0 0 1 3.66 9c0-.59.1-1.17.29-1.7V4.97H.95A9 9 0 0 0 0 9c0 1.45.35 2.83.95 4.03l3-2.33z"/>
-      <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .95 4.97l3 2.33C4.66 5.17 6.65 3.58 9 3.58z"/>
-    </svg>
-  );
-}
+// Works whether database.js exports `supabase` by name or as default.
+const supabase = db.supabase ?? db.default;
 
-function WingSignature() {
-  return (
-    <svg className="wing-glow" width="480" height="480" viewBox="0 0 480 480" fill="none">
-      <path className="wing-path p1" d="M240 380 C160 340, 90 260, 60 150 C140 180, 200 220, 240 300" stroke="#8b3cff" strokeWidth="2.5" />
-      <path className="wing-path p2" d="M240 380 C170 320, 120 230, 110 110 C175 160, 215 220, 240 300" stroke="#ab68ff" strokeWidth="2.5" />
-      <path className="wing-path p3" d="M240 380 C185 300, 160 200, 175 80 C220 145, 235 220, 240 300" stroke="#f5b942" strokeWidth="2.5" />
-      <path className="wing-path p2" d="M240 380 C320 340, 390 260, 420 150 C340 180, 280 220, 240 300" stroke="#8b3cff" strokeWidth="2.5" style={{ animationDelay: "0.2s" }} />
-      <path className="wing-path p3" d="M240 380 C310 320, 360 230, 370 110 C305 160, 265 220, 240 300" stroke="#ab68ff" strokeWidth="2.5" style={{ animationDelay: "0.35s" }} />
-      <circle cx="240" cy="380" r="4" fill="#f5b942" className="wing-path p1" style={{ strokeDasharray: 0 }} />
-    </svg>
-  );
-}
+const GoogleIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+    <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+    <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+    <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+    <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+  </svg>
+);
 
-export default function AuthScreen({ t, isDark, onToggleTheme }) {
-  const [mode, setMode] = useState("signin");
+const Brand = () => (
+  <aside className="brand">
+        {logo
+          ? <img className="logo" src={logo} alt="Garuda AI logo" />
+          : <span className="logo-emoji" role="img" aria-label="Garuda AI">🦅</span>}
+        <p className="wordmark">Garuda AI</p>
+        <h1 className="headline">Ask further.<br /><span>Fly faster.</span></h1>
+        <p className="tagline">One account, every conversation saved and synced — sign in to pick up exactly where you left off.</p>
+        <ul className="perks"><li>Synced chats</li><li>Image understanding</li><li>Works on every device</li></ul>
+      </aside>
+);
+
+const SignIn = ({ onSubmit, onGoogle, onSignUp, onForgot }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
+  const [remember, setRemember] = useState(true);
+  const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [info, setInfo] = useState("");
+  const [gLoading, setGLoading] = useState(false);
 
-  const handleGoogle = async () => {
-    setError(""); setInfo(""); setGoogleLoading(true);
-    const { error: err } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin },
-    });
-    if (err) { setError(err.message); setGoogleLoading(false); }
+  const validate = () => {
+    const e = {};
+    const t = email.trim();
+    if (!t) e.email = "Email is required.";
+    else if (!/^\S+@\S+\.\S+$/.test(t)) e.email = "Enter a valid email address.";
+    if (!password) e.password = "Password is required.";
+    setErrors(e);
+    return Object.keys(e).length === 0;
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError(""); setInfo("");
-    if (!email || !password) { setError("Enter both an email and a password."); return; }
-    if (mode === "signup" && password.length < 6) { setError("Password should be at least 6 characters."); return; }
-
+  const submit = async (ev) => {
+    ev.preventDefault();
+    if (loading || !validate()) return;
     setLoading(true);
-    try {
-      if (mode === "signup") {
-        const { error: err } = await supabase.auth.signUp({ email, password });
-        if (err) throw err;
-        setInfo("Account created — check your inbox to confirm your email before signing in.");
-      } else {
-        const { error: err } = await supabase.auth.signInWithPassword({ email, password });
-        if (err) throw err;
-      }
-    } catch (err) {
-      setError(err.message || "Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+    try { await onSubmit?.({ email: email.trim(), password, remember }); }
+    catch (err) { setErrors({ form: err?.message || "Sign in failed. Please try again." }); }
+    finally { setLoading(false); }
+  };
+
+  const google = async () => {
+    setErrors({});
+    setGLoading(true);
+    try { await onGoogle?.(); } // on success the browser redirects to Google
+    catch (err) { setErrors({ form: err?.message || "Google sign-in failed. Please try again." }); setGLoading(false); }
   };
 
   return (
-    <div className="auth-shell">
-      <style>{buildAuthCSS(t)}</style>
+    <div className="card view-enter">
+          <h2>Welcome back</h2>
+          <p className="sub">Sign in to continue the conversation.</p>
 
-      <div className="auth-panel">
-        <div className="wingwrap"><WingSignature /></div>
-        <div className="auth-panel-inner">
-          <div className="auth-eyebrow">Garuda AI</div>
-          <div className="auth-headline">Ask further.<br /><span>Fly faster.</span></div>
-          <div className="auth-sub">
-            One account, every conversation saved and synced — sign in to pick up exactly where you left off.
-          </div>
-        </div>
-      </div>
-
-      <div className="auth-form-side">
-        <div className="auth-card">
-          <div className="auth-mobile-brand"><span>🦅</span><span>Garuda AI</span></div>
-
-          <div className="auth-card-title">{mode === "signin" ? "Welcome back" : "Create your account"}</div>
-          <div className="auth-card-sub">
-            {mode === "signin" ? "Sign in to continue the conversation." : "Takes less than a minute."}
-          </div>
-
-          {error && <div className="auth-message error">{error}</div>}
-          {info && <div className="auth-message info">{info}</div>}
-
-          <button className="auth-google-btn" onClick={handleGoogle} disabled={googleLoading} type="button">
-            {googleLoading ? <span className="auth-spinner" style={{ borderTopColor: t.text, borderColor: `${t.text}44` }} /> : <GoogleIcon />}
-            Continue with Google
+          <button type="button" className="google" onClick={google} disabled={gLoading}>
+            {gLoading ? <span className="spinner" style={{ borderColor: "var(--border)", borderTopColor: "var(--accent)" }} /> : <GoogleIcon />} Continue with Google
           </button>
+          <div className="divider">or use your email</div>
 
-          <div className="auth-divider">or use your email</div>
+          <form onSubmit={submit} noValidate>
+            {errors.form && <div className="banner" role="alert">{errors.form}</div>}
 
-          <form onSubmit={handleSubmit}>
-            <div className="auth-field">
+            <div className="field">
               <label htmlFor="email">Email</label>
-              <input id="email" type="email" autoComplete="email" value={email}
-                onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+              <input id="email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com"
+                value={email} onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-err" : undefined} />
+              {errors.email && <span id="email-err" className="err" role="alert">{errors.email}</span>}
             </div>
-            <div className="auth-field">
+
+            <div className="field">
               <label htmlFor="password">Password</label>
-              <input id="password" type="password"
-                autoComplete={mode === "signin" ? "current-password" : "new-password"}
-                value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+              <div className="input-wrap has-toggle">
+                <input id="password" type={show ? "text" : "password"} autoComplete="current-password" placeholder="Enter your password"
+                  value={password} onChange={(e) => setPassword(e.target.value)}
+                  aria-invalid={!!errors.password} aria-describedby={errors.password ? "pw-err" : undefined} />
+                <button type="button" className="toggle" onClick={() => setShow((s) => !s)} aria-label={show ? "Hide password" : "Show password"}>
+                  {show ? "Hide" : "Show"}
+                </button>
+              </div>
+              {errors.password && <span id="pw-err" className="err" role="alert">{errors.password}</span>}
             </div>
-            <button className="auth-submit" type="submit" disabled={loading}>
-              {loading && <span className="auth-spinner" />}
-              {mode === "signin" ? "Sign in" : "Sign up"}
+
+            <div className="row">
+              <label className="check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember me</label>
+              {onForgot && <button type="button" className="link" onClick={onForgot}>Forgot password?</button>}
+            </div>
+
+            <button type="submit" className="btn" disabled={loading}>
+              {loading ? (<><span className="spinner" /> Signing in…</>) : "Sign in"}
             </button>
           </form>
 
-          <div className="auth-toggle">
-            {mode === "signin" ? "Don't have an account?" : "Already have an account?"}
-            <button type="button" onClick={() => { setMode(mode === "signin" ? "signup" : "signin"); setError(""); setInfo(""); }}>
-              {mode === "signin" ? "Sign up" : "Sign in"}
-            </button>
-          </div>
+          <p className="foot">Don’t have an account? <button type="button" className="link" onClick={onSignUp}>Sign up</button></p>
+        </div>
+  );
+};
+
+const USES = ["Study & exams", "Coding", "Work & writing", "Creative ideas", "Just exploring"];
+const TOTAL = 5;
+
+const strengthOf = (p) => {
+  let s = 0;
+  if (p.length >= 8) s++;
+  if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++;
+  if (/\d/.test(p)) s++;
+  if (/[^A-Za-z0-9]/.test(p)) s++;
+  return p ? Math.max(s, 1) : 0;
+};
+
+const SignUp = ({ onSubmit, onSignIn }) => {
+  const [step, setStep] = useState(0);
+  const [dir, setDir] = useState(1);
+  const [d, setD] = useState({ name: "", email: "", password: "", uses: [], agree: false });
+  const [show, setShow] = useState(false);
+  const [err, setErr] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const set = (k, v) => { setD((p) => ({ ...p, [k]: v })); setErr(""); };
+  const first = d.name.trim().split(" ")[0];
+  const sc = strengthOf(d.password);
+  const labels = ["", "Weak", "Fair", "Good", "Strong"];
+
+  const check = () => {
+    if (step === 0 && d.name.trim().length < 2) return "Please tell us your name.";
+    if (step === 1 && !/^\S+@\S+\.\S+$/.test(d.email.trim())) return "Enter a valid email address.";
+    if (step === 2 && d.password.length < 8) return "Use at least 8 characters.";
+    if (step === 4 && !d.agree) return "Please accept the terms to continue.";
+    return "";
+  };
+  const go = (n) => { setDir(n > step ? 1 : -1); setStep(n); setErr(""); };
+  const back = () => (step === 0 ? onSignIn() : go(step - 1));
+
+  const next = async (e) => {
+    e.preventDefault();
+    if (loading) return;
+    const m = check();
+    if (m) { setErr(m); return; }
+    if (step < TOTAL - 1) { go(step + 1); return; }
+    setLoading(true);
+    try {
+      await onSubmit?.({ ...d, name: d.name.trim(), email: d.email.trim() });
+      setDone(true);
+    } catch (ex) { setErr(ex?.message || "Could not create your account. Please try again."); }
+    finally { setLoading(false); }
+  };
+
+  if (done) {
+    return (
+      <div className="card up view-enter">
+        <div className="done">
+          <div className="tick" aria-hidden="true">✓</div>
+          <h2 className="q">Welcome aboard, {first}!</h2>
+          <p className="sub">We sent a confirmation link to <b>{d.email.trim()}</b>. Confirm it, then sign in.</p>
+          <button type="button" className="btn" onClick={onSignIn}>Go to sign in</button>
         </div>
       </div>
+    );
+  }
+
+  const field = (id, label, input) => (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {input}
+      {err && <span id="su-err" className="err" role="alert">{err}</span>}
+    </div>
+  );
+  const bad = { "aria-invalid": !!err, "aria-describedby": err ? "su-err" : undefined };
+
+  return (
+    <div className="card up view-enter">
+      <div className="topbar">
+        <button type="button" className="back" onClick={back} aria-label={step === 0 ? "Back to sign in" : "Previous question"}>← Back</button>
+        <span>Step {step + 1} of {TOTAL}</span>
+      </div>
+      <div className="progress" role="progressbar" aria-valuemin="1" aria-valuemax={TOTAL} aria-valuenow={step + 1}>
+        <i style={{ width: ((step + 1) / TOTAL) * 100 + "%" }} />
+      </div>
+
+      <div className="slider">
+        <form key={step} className={"slide " + (dir > 0 ? "from-right" : "from-left")} onSubmit={next} noValidate>
+          {step === 0 && (<>
+            <h2 className="q">Let’s get you started</h2>
+            <p className="sub">What should we call you?</p>
+            {field("su-name", "Full name",
+              <input id="su-name" autoFocus autoComplete="name" placeholder="e.g. Aarav Sharma" value={d.name} onChange={(e) => set("name", e.target.value)} {...bad} />)}
+          </>)}
+
+          {step === 1 && (<>
+            <h2 className="q">Nice to meet you, {first}</h2>
+            <p className="sub">What’s your email address?</p>
+            {field("su-email", "Email",
+              <input id="su-email" type="email" inputMode="email" autoFocus autoComplete="email" placeholder="you@example.com" value={d.email} onChange={(e) => set("email", e.target.value)} {...bad} />)}
+          </>)}
+
+          {step === 2 && (<>
+            <h2 className="q">Create a password</h2>
+            <p className="sub">Use 8+ characters. Mix in numbers and symbols to make it stronger.</p>
+            {field("su-pw", "Password",
+              <>
+                <div className="input-wrap has-toggle">
+                  <input id="su-pw" type={show ? "text" : "password"} autoFocus autoComplete="new-password" placeholder="Create a password" value={d.password} onChange={(e) => set("password", e.target.value)} {...bad} />
+                  <button type="button" className="toggle" onClick={() => setShow((s) => !s)} aria-label={show ? "Hide password" : "Show password"}>{show ? "Hide" : "Show"}</button>
+                </div>
+                <div className={"meter s" + sc} aria-hidden="true"><i /><i /><i /><i /></div>
+                <div className="meter-label">{labels[sc] || "Password strength"}</div>
+              </>)}
+          </>)}
+
+          {step === 3 && (<>
+            <h2 className="q">What will you use Garuda AI for?</h2>
+            <p className="sub">Pick any that fit. This helps us tailor your experience.</p>
+            <div className="chips">
+              {USES.map((u) => (
+                <button type="button" key={u} className="chip" aria-pressed={d.uses.includes(u)}
+                  onClick={() => set("uses", d.uses.includes(u) ? d.uses.filter((x) => x !== u) : [...d.uses, u])}>{u}</button>
+              ))}
+            </div>
+          </>)}
+
+          {step === 4 && (<>
+            <h2 className="q">Almost there!</h2>
+            <p className="sub">Double-check your details, then create your account.</p>
+            <div className="summary">
+              <div><b>Name:</b> {d.name.trim()}</div>
+              <div><b>Email:</b> {d.email.trim()}</div>
+              {d.uses.length > 0 && <div><b>Using it for:</b> {d.uses.join(", ")}</div>}
+            </div>
+            <label className="check" style={{ marginBottom: "1.2rem" }}>
+              <input type="checkbox" checked={d.agree} onChange={(e) => set("agree", e.target.checked)} /> I agree to the Terms and Privacy Policy
+            </label>
+            {err && <span className="err" role="alert" style={{ marginBottom: "1rem" }}>{err}</span>}
+          </>)}
+
+          <button type="submit" className="btn" disabled={loading}>
+            {loading ? (<><span className="spinner" /> Creating account…</>) : step === TOTAL - 1 ? "Create account" : "Continue →"}
+          </button>
+          {step === 3 && <button type="button" className="link skip" onClick={() => go(4)}>Skip for now</button>}
+        </form>
+      </div>
+
+      <p className="foot">Already have an account? <button type="button" className="link" onClick={onSignIn}>Sign in</button></p>
+    </div>
+  );
+};
+
+/**
+ * Drop-in replacement for the old AuthScreen. App.jsx keeps rendering
+ * <AuthScreen t={t} isDark={isDark} onToggleTheme={...} /> and reacts to
+ * supabase.auth.onAuthStateChange, so nothing else needs to change.
+ */
+export default function AuthScreen({ isDark, onToggleTheme }) {
+  const [view, setView] = useState("in");
+  // Follow the app's theme when App.jsx passes one, else the OS preference.
+  const dark = typeof isDark === "boolean" ? isDark
+    : typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+
+  // Neutralise html/body/#root defaults (e.g. Vite's centred, padded #root) only
+  // while this screen is mounted, so the chat UI's own layout is never touched.
+  useEffect(() => {
+    const el = document.documentElement;
+    el.classList.add("ga-auth-active");
+    return () => el.classList.remove("ga-auth-active");
+  }, []);
+
+  const handleSignIn = async ({ email, password }) => {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error; // shown in the form; on success App.jsx swaps to the chat
+  };
+
+  const handleSignUp = async ({ name, email, password, uses }) => {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { name, uses } },
+    });
+    if (error) throw error;
+    // With email confirmation on, Supabase returns no error for an email that
+    // is already registered, only a user with an empty identities list.
+    if (data?.user?.identities?.length === 0) {
+      throw new Error("An account with this email already exists. Try signing in instead.");
+    }
+  };
+
+  const handleGoogle = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: window.location.origin },
+    });
+    if (error) throw error;
+  };
+
+  return (
+    <div className="ga-auth" data-theme={dark ? "dark" : "light"}>
+      <main className="page">
+        <Brand />
+        <section className="panel">
+          {onToggleTheme && (
+            <button type="button" className="theme-toggle" onClick={onToggleTheme}
+              aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>{dark ? "☀️" : "🌙"}</button>
+          )}
+          {view === "in" ? (
+            <SignIn key="in" onSubmit={handleSignIn} onGoogle={handleGoogle} onSignUp={() => setView("up")} />
+          ) : (
+            <SignUp key="up" onSubmit={handleSignUp} onSignIn={() => setView("in")} />
+          )}
+        </section>
+      </main>
     </div>
   );
 }
