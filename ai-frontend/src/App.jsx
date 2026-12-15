@@ -17,6 +17,7 @@ import educationModeIcon from "./assets/icons/education_mode.png";
 import devilModeIcon from "./assets/icons/devil_mode.png";
 import developerModeIcon from "./assets/icons/developer_mode.png";
 import attachFileIcon from "./assets/icons/attach-file.png";
+import logo from "./assets/garuda-logo-transparent.png";
 
 const DARK = {
   bg: "#212121", text: "#ececec", subText: "#8e8ea0", dimText: "#4a4a5a",
@@ -1820,6 +1821,15 @@ function buildCSS(t) {
       margin-top: 14px;
     }
 
+    /* Garuda logo (PNG) in place of the old 🦅 emoji */
+    .splash-eagle { width: 96px; height: auto; display: block; }
+    .brand-icon { width: 30px; height: auto; display: block; }
+    .welcome-eagle { width: 120px; height: auto; margin-inline: auto; }
+    .modal-eagle { width: 96px; height: auto; margin-inline: auto; }
+    .bot-avatar img { width: 18px; height: auto; display: block; }
+    @media (max-width: 860px) { .welcome-eagle { width: 96px; } }
+    @media (max-width: 480px) { .welcome-eagle { width: 84px; margin-bottom: 14px; } .brand-icon { width: 26px; } }
+
     @media (prefers-reduced-motion: reduce) {
       .shell, .msg-block, .welcome, .welcome-eagle, .brand-icon, .modal, .modal-overlay,
       .chip, .send-btn, .icon-btn, .dev-btn, .account-menu, .bot-avatar, .mode-toggle-btn, .mode-row, .mode-row-item, .mic-rec-dot {
@@ -2672,7 +2682,7 @@ export default function App() {
     return (
       <div className="splash">
         <style>{buildCSS(t)}</style>
-        <span className="splash-eagle">🦅</span>
+        <img className="splash-eagle" src={logo} alt="Garuda AI" />
       </div>
     );
   }
@@ -2689,7 +2699,7 @@ export default function App() {
         <div className="modal-overlay" onClick={() => setShowDev(false)}>
           <div className={`modal ${devTab === "code" ? "wide" : ""}`} onClick={e => e.stopPropagation()}>
             <button className="modal-close" onClick={() => setShowDev(false)}>✕</button>
-            <span className="modal-eagle">🦅</span>
+            <img className="modal-eagle" src={logo} alt="Garuda AI" />
             <div className="modal-name">Ritesh Sharma</div>
             <div className="modal-label">Developer · Garuda AI</div>
 
@@ -2840,7 +2850,7 @@ export default function App() {
         <div className="topbar">
           <div className="brand">
             <button className="icon-btn sidebar-toggle-btn" onClick={() => setSidebarOpen(v => !v)} title="Toggle sidebar" type="button">☰</button>
-            <span className="brand-icon">🦅</span>
+            <img className="brand-icon" src={logo} alt="" />
             <span className="brand-name">Garuda AI</span>
           </div>
           <div className="topbar-right">
@@ -2863,13 +2873,13 @@ export default function App() {
         <div className="conversation">
           {convLoading && (
             <div className="welcome">
-              <span className="welcome-eagle">🦅</span>
+              <img className="welcome-eagle" src={logo} alt="" />
               <div className="welcome-sub">Loading conversation…</div>
             </div>
           )}
           {!convLoading && chat.length === 0 && (
             <div className="welcome">
-              <span className="welcome-eagle">🦅</span>
+              <img className="welcome-eagle" src={logo} alt="" />
               <div className="welcome-title">What can I help with?</div>
               <div className="welcome-sub">Garuda AI is ready — ask me anything.</div>
               <div className="chips">
@@ -2931,7 +2941,7 @@ export default function App() {
                 )
               ) : (
                 <>
-                  <div className="bot-avatar">🦅</div>
+                  <div className="bot-avatar"><img src={logo} alt="" /></div>
                   <div className="bot-wrap">
                     <div className="bot-content"><FormattedMessage text={m.text} /></div>
                     <div className="msg-actions">
@@ -2969,7 +2979,7 @@ export default function App() {
 
           {loading && (
             <div className="typing-block">
-              <div className="bot-avatar">🦅</div>
+              <div className="bot-avatar"><img src={logo} alt="" /></div>
               <div className="typing-stage-wrap">
                 <span key={loadingStage} className="typing-stage-text">{loadingStage}</span>
                 <div className="typing-dots">
