@@ -1821,6 +1821,11 @@ function buildCSS(t) {
       margin-top: 14px;
     }
 
+    .theme-round-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid ${t.inputBorder}; background: ${t.inputBg}; color: ${t.text}; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.2s ease, border-color 0.2s ease, background 0.3s, color 0.3s; }
+    .theme-round-btn:hover { transform: rotate(15deg) scale(1.06); border-color: #ab68ff; }
+    .theme-round-btn:active { transform: scale(0.94); }
+    @media (max-width: 480px) { .theme-round-btn { width: 32px; height: 32px; } }
+
     /* Garuda logo replacements for the old eagle emoji */
     img.splash-eagle { width: 84px; height: auto; font-size: 0; }
     img.modal-eagle { width: 76px; height: auto; margin: 0 auto 12px; font-size: 0; }
@@ -1986,6 +1991,17 @@ const CopyIcon = () => (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="9" y="9" width="13" height="13" rx="2"/>
     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </svg>
+);
+
+const ThemeIcon = ({ isDark }) => isDark ? (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+  </svg>
+) : (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
   </svg>
 );
 
@@ -2861,7 +2877,7 @@ export default function App() {
               <span className={`sdot ${isOnline ? "online" : "offline"}`} />
               <span className="status-label">{isOnline ? "online" : "offline"}</span>
             </div>
-            <button className="icon-btn" onClick={() => setIsDark(d => !d)}>{isDark ? "☀️" : "🌙"}</button>
+            <button className="theme-round-btn" type="button" onClick={() => setIsDark(d => !d)} aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"} title={isDark ? "Light mode" : "Dark mode"}><ThemeIcon isDark={isDark} /></button>
             <button className="dev-btn" onClick={() => setShowDev(true)}>Developer</button>
             <button className="avatar-btn" onClick={() => setShowAccount(v => !v)}>{initial}</button>
             {showAccount && (
