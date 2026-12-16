@@ -12,6 +12,10 @@ import AuthScreen from "./Authscreen";
 import FormattedMessage from "./FormattedMessage";
 import Sidebar from "./Sidebar";
 import DevCodeHelper from "./DevCodeHelper";
+import normalModeIcon from "./assets/icons/normal_mode.png";
+import educationModeIcon from "./assets/icons/education_mode.png";
+import devilModeIcon from "./assets/icons/devil_mode.png";
+import developerModeIcon from "./assets/icons/developer_mode.png";
 import garudaLogo from "./assets/garuda-logo.png";
 
 const DARK = {
@@ -1214,6 +1218,21 @@ function buildCSS(t) {
       border-color: transparent;
       box-shadow: 0 0 0 2px var(--glow), 0 0 14px var(--glow);
     }
+    .mode-row-icon {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+    }
+    .mode-toggle-icon {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
     .mode-row-item svg {
       color: var(--glow);
       transition: transform 0.15s ease;
@@ -1882,23 +1901,6 @@ const UserIcon = (p) => (
     <circle cx="12" cy="7" r="4" />
   </Icon>
 );
-const SparklesIcon = (p) => (
-  <Icon size={20} {...p}>
-    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
-    <path d="M19 3v4M17 5h4" />
-  </Icon>
-);
-const CapIcon = (p) => (
-  <Icon size={20} {...p}>
-    <path d="M22 10 12 5 2 10l10 5 10-5z" />
-    <path d="M6 12v5c3 2 9 2 12 0v-5" />
-  </Icon>
-);
-const FlameIcon = (p) => (
-  <Icon size={20} {...p}>
-    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.4 1-3 0 1.4 1 2.5 2.5 2.5z" />
-  </Icon>
-);
 
 const ThemeIcon = ({ isDark }) =>
   isDark ? (
@@ -1931,10 +1933,10 @@ function stripMarkdownForSpeech(text) {
 const CHIPS = ["Who are you?", "What can you help with?", "Tell me something interesting", "Help me write something"];
 
 const MODES = [
-  { id: "normal", label: "Normal Mode", Icon: SparklesIcon, glow: "#f5b942" },
-  { id: "education", label: "Education Mode", Icon: CapIcon, glow: "#4f8cff" },
-  { id: "love", label: "Devil Mode", Icon: FlameIcon, glow: "#c74fff" },
-  { id: "developer", label: "Developer Mode", Icon: CodeIcon, glow: "#22c55e" },
+  { id: "normal", label: "Normal Mode", icon: normalModeIcon, glow: "#f5b942" },
+  { id: "education", label: "Education Mode", icon: educationModeIcon, glow: "#4f8cff" },
+  { id: "love", label: "Devil Mode", icon: devilModeIcon, glow: "#c74fff" },
+  { id: "developer", label: "Developer Mode", icon: developerModeIcon, glow: "#22c55e" },
 ];
 
 // Pulls out attachment numbers the user references in a message, e.g.
@@ -2024,7 +2026,6 @@ export default function App() {
   }, []);
   const t = isDark ? DARK : LIGHT;
   const activeMode = MODES.find(m => m.id === mode) || MODES[0];
-  const ActiveModeIcon = activeMode.Icon;
 
   useEffect(() => {
     if (!session) return;
@@ -2922,7 +2923,7 @@ export default function App() {
                     style={{ "--glow": m.glow }}
                     onClick={() => { setMode(m.id); setModeMenuOpen(false); }}
                   >
-                    <m.Icon size={22} />
+                    <img className="mode-row-icon" src={m.icon} alt="" draggable={false} />
                     <span className="mode-row-label">{m.label}</span>
                   </button>
                 ))}
@@ -2937,7 +2938,7 @@ export default function App() {
                 title={`Mode: ${activeMode.label} — tap to switch`}
                 aria-label={`Mode: ${activeMode.label}. Tap to switch`}
               >
-                <ActiveModeIcon />
+                <img className="mode-toggle-icon" src={activeMode.icon} alt="" draggable={false} />
               </button>
             </div>
             <input
