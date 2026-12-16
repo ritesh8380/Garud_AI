@@ -9,6 +9,8 @@
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px; line-height: 1.4; letter-spacing: normal; text-align: left;
   background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+  /* Own the viewport + scrolling so chat-app rules on body/#root can't clip it */
+  width: 100%; min-height: 100vh; min-height: 100dvh; overflow-y: auto;
 }
 .ga-auth[data-theme="dark"] {
   color-scheme: dark;
@@ -18,7 +20,7 @@
 .ga-auth *, .ga-auth *::before, .ga-auth *::after { box-sizing: border-box; margin: 0; padding: 0; }
 .ga-auth h1, .ga-auth h2 { color: inherit; font-weight: inherit; letter-spacing: normal; }
 
-.ga-auth .page { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; }
+.ga-auth .page { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1.05fr 1fr; }
 
 /* ---------- Brand panel ---------- */
 .ga-auth .brand {
@@ -132,3 +134,16 @@
 
 .ga-auth .google:disabled { opacity: .7; cursor: not-allowed; }
 .ga-auth .headline, .ga-auth .card h2, .ga-auth .q { font-family: 'Syne', 'Inter', system-ui, sans-serif; }
+
+/* ---------- Integration with the host app ---------- */
+/* Applied to <html> only while AuthScreen is mounted (see useEffect). */
+html.ga-auth-active, html.ga-auth-active body, html.ga-auth-active #root {
+  margin: 0; padding: 0; width: 100%; max-width: none; min-height: 100%;
+  display: block; place-items: normal; text-align: left; overflow: visible;
+}
+.ga-auth .logo-emoji { display: block; font-size: clamp(80px, 12vw, 140px); line-height: 1; animation: ga-float 6s ease-in-out infinite; }
+.ga-auth .panel { position: relative; }
+.ga-auth .theme-toggle { position: absolute; top: 1rem; right: 1rem; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, color .2s; }
+.ga-auth .theme-toggle:hover { background: var(--field); color: var(--text); }
+.ga-auth .theme-toggle:focus-visible { outline: 3px solid rgba(139,61,255,.5); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ga-auth .logo-emoji { animation: none; } }
