@@ -18,6 +18,7 @@ import devilModeIcon from "./assets/icons/devil_mode.png";
 import developerModeIcon from "./assets/icons/developer_mode.png";
 import attachFileIcon from "./assets/icons/attach-file.png";
 import PhoenixLoader from "./PhoenixLoader";
+import ThemeIcon from "./ThemeIcon";
 
 // Resolved at build time without a hard import: a missing/renamed logo can never fail the build.
 const logos = import.meta.glob("./assets/**/garuda-logo*.{png,svg,webp}", { eager: true, import: "default" });
@@ -2863,7 +2864,7 @@ export default function App() {
               <span className={`sdot ${isOnline ? "online" : "offline"}`} />
               <span className="status-label">{isOnline ? "online" : "offline"}</span>
             </div>
-            <button className="icon-btn" onClick={() => setIsDark(d => !d)}>{isDark ? "☀️" : "🌙"}</button>
+            <button className="icon-btn" onClick={() => setIsDark(d => !d)} aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"} title={isDark ? "Light mode" : "Dark mode"}><ThemeIcon isDark={isDark} /></button>
             <button className="dev-btn" onClick={() => setShowDev(true)}>Developer</button>
             <button className="avatar-btn" onClick={() => setShowAccount(v => !v)}>{initial}</button>
             {showAccount && (
