@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import "./auth.css";
 import * as db from "./database";
 import PhoenixLoader from "./PhoenixLoader";
+import ThemeIcon from "./ThemeIcon";
 
 // Resolve the logo without a hard import: if the file is renamed or missing the
 // build still succeeds and the brand panel simply shows the wordmark.
@@ -320,7 +321,7 @@ export default function AuthScreen({ isDark, onToggleTheme }) {
         <section className="panel">
           {onToggleTheme && (
             <button type="button" className="theme-toggle" onClick={onToggleTheme}
-              aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>{dark ? "☀️" : "🌙"}</button>
+              aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} title={dark ? "Light mode" : "Dark mode"}><ThemeIcon isDark={dark} /></button>
           )}
           {view === "in" ? (
             <SignIn key="in" onSubmit={handleSignIn} onGoogle={handleGoogle} onSignUp={() => setView("up")} />
