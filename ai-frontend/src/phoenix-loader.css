@@ -1,0 +1,79 @@
+/* Garuda phoenix loader. Shared with the pre-React loader in index.html. */
+  .phoenix-loader {
+    --px-duration: 2.8s;
+    display: inline-flex; align-items: center; justify-content: center;
+    contain: layout style paint;
+  }
+  .phoenix-crest { width: 160px; height: 160px; overflow: visible; transform: translateZ(0); }
+  .px-part {
+    will-change: transform, opacity;
+    transform-box: fill-box;
+    animation-duration: var(--px-duration);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-iteration-count: infinite;
+  }
+  .px-emblem-group {
+    transform-origin: 100px 100px;
+    will-change: transform, opacity;
+    animation: pxMasterCycle var(--px-duration) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .px-torso { transform-origin: 50% 62%; animation-name: pxTorsoAnim; }
+  .px-star { transform-origin: 50% 50%; animation-name: pxStarAnim; }
+  .px-wing-right-upper { transform-origin: 8% 72%; animation-name: pxWingRightUpperAnim; }
+  .px-wing-left-upper { transform-origin: 92% 72%; animation-name: pxWingLeftUpperAnim; }
+  .px-wing-right-lower { transform-origin: 10% 42%; animation-name: pxWingRightLowerAnim; }
+  .px-wing-left-lower { transform-origin: 90% 42%; animation-name: pxWingLeftLowerAnim; }
+  .px-base-left { transform-origin: 85% 22%; animation-name: pxBaseLeftAnim; }
+  .px-base-right { transform-origin: 15% 22%; animation-name: pxBaseRightAnim; }
+
+  @keyframes pxMasterCycle {
+    0%, 88% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+    97%, 100% { opacity: 0; transform: translate3d(0,-4px,0) scale(0.93); }
+  }
+  @keyframes pxTorsoAnim {
+    0% { opacity: 0; transform: translate3d(-4px,18px,0) scale(0.72) rotate(-6deg); }
+    15%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxStarAnim {
+    0%, 15% { opacity: 0; transform: translate3d(0,8px,0) scale(0.15) rotate(-35deg); }
+    24% { opacity: 1; transform: translate3d(0,-2px,0) scale(1.18) rotate(3deg); }
+    30%, 64% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+    75% { opacity: 1; transform: translate3d(0,-1.5px,0) scale(1.1) rotate(0deg); }
+    88%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxWingRightUpperAnim {
+    0%, 15% { opacity: 0; transform: translate3d(-14px,10px,0) scale(0.5) rotate(16deg); }
+    30%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxWingLeftUpperAnim {
+    0%, 30% { opacity: 0; transform: translate3d(14px,10px,0) scale(0.5) rotate(-16deg); }
+    45%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxWingRightLowerAnim {
+    0%, 45% { opacity: 0; transform: translate3d(-12px,-4px,0) scale(0.55) rotate(12deg); }
+    61%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxWingLeftLowerAnim {
+    0%, 45% { opacity: 0; transform: translate3d(12px,-4px,0) scale(0.55) rotate(-12deg); }
+    61%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxBaseLeftAnim {
+    0%, 47% { opacity: 0; transform: translate3d(10px,-12px,0) scale(0.6); }
+    62%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  }
+  @keyframes pxBaseRightAnim {
+    0%, 47% { opacity: 0; transform: translate3d(-10px,-12px,0) scale(0.6); }
+    62%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .px-part, .px-emblem-group { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+/* Overlay variant used by <PhoenixLoader overlay /> */
+.px-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .72); backdrop-filter: blur(4px);
+  animation: px-fade .2s ease both;
+}
+@keyframes px-fade { from { opacity: 0; } to { opacity: 1; } }
