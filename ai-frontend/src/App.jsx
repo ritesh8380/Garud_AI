@@ -16,7 +16,12 @@ import normalModeIcon from "./assets/icons/normal_mode.png";
 import educationModeIcon from "./assets/icons/education_mode.png";
 import devilModeIcon from "./assets/icons/devil_mode.png";
 import developerModeIcon from "./assets/icons/developer_mode.png";
-import garudaLogo from "./assets/garuda-logo.png";
+import attachFileIcon from "./assets/icons/attach-file.png";
+import PhoenixLoader from "./PhoenixLoader";
+
+// Resolved at build time without a hard import: a missing/renamed logo can never fail the build.
+const logos = import.meta.glob("./assets/**/garuda-logo*.{png,svg,webp}", { eager: true, import: "default" });
+const logo = Object.values(logos)[0];
 
 const DARK = {
   bg: "#212121", text: "#ececec", subText: "#8e8ea0", dimText: "#4a4a5a",
@@ -83,8 +88,12 @@ function buildCSS(t) {
       animation: shellIn 0.4s cubic-bezier(.2,.8,.3,1) both;
     }
     @keyframes shellIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
     }
 
     .sidebar {
@@ -124,8 +133,12 @@ function buildCSS(t) {
       gap: 6px;
       transition: background 0.15s ease, transform 0.12s ease;
     }
-    .sidebar-new:hover { background: ${t.inputBg}; }
-    .sidebar-new:active { transform: scale(0.97); }
+    .sidebar-new:hover {
+      background: ${t.inputBg};
+    }
+    .sidebar-new:active {
+      transform: scale(0.97);
+    }
     .sidebar-star-badge {
       position: relative;
       width: 36px;
@@ -175,7 +188,9 @@ function buildCSS(t) {
       flex-direction: column;
       gap: 2px;
     }
-    .sidebar-list::-webkit-scrollbar { width: 5px; }
+    .sidebar-list::-webkit-scrollbar {
+      width: 5px;
+    }
     .sidebar-list::-webkit-scrollbar-thumb {
       background: ${t.scrollThumb};
       border-radius: 3px;
@@ -239,7 +254,9 @@ function buildCSS(t) {
       background: ${t.chipHoverBg};
       color: ${t.text};
     }
-    .sidebar-icon-btn.starred { color: #f5b942; }
+    .sidebar-icon-btn.starred {
+      color: #f5b942;
+    }
     .sidebar-note {
       padding: 10px 14px;
       font-size: 10.5px;
@@ -248,8 +265,12 @@ function buildCSS(t) {
       border-top: 1px solid ${t.topbarBorder};
       letter-spacing: 0.02em;
     }
-    .sidebar-toggle-btn { display: flex; }
-    .sidebar-backdrop { display: none; }
+    .sidebar-toggle-btn {
+      display: flex;
+    }
+    .sidebar-backdrop {
+      display: none;
+    }
     @media (max-width: 860px) {
       .sidebar {
         position: fixed;
@@ -280,8 +301,14 @@ function buildCSS(t) {
       animation: pulseScale 1.4s ease-in-out infinite;
     }
     @keyframes pulseScale {
-      0%,100% { transform: scale(1); opacity: 0.7; }
-      50% { transform: scale(1.12); opacity: 1; }
+      0%,100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
     }
     .topbar {
       width: 100%;
@@ -305,8 +332,12 @@ function buildCSS(t) {
       animation: soar 6s ease-in-out infinite;
     }
     @keyframes soar {
-      0%,100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-2px) rotate(-4deg); }
+      0%,100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-2px) rotate(-4deg);
+      }
     }
     .brand-name {
       font-family: 'Syne', sans-serif;
@@ -341,7 +372,9 @@ function buildCSS(t) {
       color: ${t.text};
       transform: translateY(-1px);
     }
-    .icon-btn:active { transform: translateY(0) scale(0.94); }
+    .icon-btn:active {
+      transform: translateY(0) scale(0.94);
+    }
     .dev-btn {
       height: 32px;
       padding: 0 14px;
@@ -363,7 +396,9 @@ function buildCSS(t) {
       color: ${t.text};
       transform: translateY(-1px);
     }
-    .dev-btn:active { transform: translateY(0) scale(0.96); }
+    .dev-btn:active {
+      transform: translateY(0) scale(0.96);
+    }
     .avatar-btn {
       width: 32px;
       height: 32px;
@@ -398,8 +433,14 @@ function buildCSS(t) {
       z-index: 20;
     }
     @keyframes menuIn {
-      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-      to { opacity: 1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
     .account-email {
       font-size: 12px;
@@ -422,7 +463,9 @@ function buildCSS(t) {
       cursor: pointer;
       transition: background 0.15s;
     }
-    .account-signout:hover { background: ${t.inputBg}; }
+    .account-signout:hover {
+      background: ${t.inputBg};
+    }
     .conversation {
       flex: 1;
       width: 100%;
@@ -432,7 +475,9 @@ function buildCSS(t) {
       flex-direction: column;
       scroll-behavior: smooth;
     }
-    .conversation::-webkit-scrollbar { width: 5px; }
+    .conversation::-webkit-scrollbar {
+      width: 5px;
+    }
     .conversation::-webkit-scrollbar-thumb {
       background: ${t.scrollThumb};
       border-radius: 3px;
@@ -444,8 +489,14 @@ function buildCSS(t) {
       animation: wIn 0.5s cubic-bezier(.2,.8,.3,1) both;
     }
     @keyframes wIn {
-      from { opacity:0; transform:translateY(14px); }
-      to { opacity:1; transform:none; }
+      from {
+        opacity:0;
+        transform:translateY(14px);
+      }
+      to {
+        opacity:1;
+        transform:none;
+      }
     }
     .welcome-eagle {
       font-size: 52px;
@@ -454,8 +505,12 @@ function buildCSS(t) {
       animation: float 5s ease-in-out infinite;
     }
     @keyframes float {
-      0%,100% { transform:translateY(0); }
-      50% { transform:translateY(-8px); }
+      0%,100% {
+        transform:translateY(0);
+      }
+      50% {
+        transform:translateY(-8px);
+      }
     }
     .welcome-title {
       font-family: 'Syne', sans-serif;
@@ -496,14 +551,22 @@ function buildCSS(t) {
       border-color: ${t.inputHoverBorder};
       transform: translateY(-2px);
     }
-    .chip:active { transform: translateY(0) scale(0.97); }
+    .chip:active {
+      transform: translateY(0) scale(0.97);
+    }
     .msg-block {
       padding: 18px 0;
       animation: mIn 0.35s cubic-bezier(.2,.8,.2,1) both;
     }
     @keyframes mIn {
-      from { opacity:0; transform:translateY(10px); }
-      to { opacity:1; transform:none; }
+      from {
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to {
+        opacity:1;
+        transform:none;
+      }
     }
     .msg-block.user {
       display: flex;
@@ -530,7 +593,9 @@ function buildCSS(t) {
       opacity: 0;
       transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
-    .user-pill-row:hover .user-edit-toggle { opacity: 1; }
+    .user-pill-row:hover .user-edit-toggle {
+      opacity: 1;
+    }
     .user-edit-toggle:hover {
       background: ${t.inputBg};
       color: ${t.text};
@@ -585,7 +650,9 @@ function buildCSS(t) {
       color: #fff;
       border: none;
     }
-    .user-edit-btn.save:hover:not(:disabled) { opacity: 0.88; }
+    .user-edit-btn.save:hover:not(:disabled) {
+      opacity: 0.88;
+    }
     .user-edit-btn.save:disabled {
       opacity: 0.5;
       cursor: not-allowed;
@@ -623,8 +690,14 @@ function buildCSS(t) {
       animation: avatarPop 0.35s cubic-bezier(.34,1.56,.64,1) both;
     }
     @keyframes avatarPop {
-      from { transform: scale(0.6); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
+      from {
+        transform: scale(0.6);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
     .bot-content {
       flex: 1;
@@ -669,7 +742,9 @@ function buildCSS(t) {
       color: ${t.text};
       transform: translateY(-1px);
     }
-    .speak-btn:active { transform: translateY(0) scale(0.94); }
+    .speak-btn:active {
+      transform: translateY(0) scale(0.94);
+    }
     .speak-btn.speaking {
       color: ${t.avatarBot};
       border-color: ${t.avatarBot}55;
@@ -717,8 +792,14 @@ function buildCSS(t) {
     }
     .dot:nth-child(2){animation-delay:.2s} .dot:nth-child(3){animation-delay:.4s}
     @keyframes blink {
-      0%,60%,100% { opacity:.15; transform:scale(.85); }
-      30% { opacity:1; transform:scale(1); }
+      0%,60%,100% {
+        opacity:.15;
+        transform:scale(.85);
+      }
+      30% {
+        opacity:1;
+        transform:scale(1);
+      }
     }
     .input-wrapper {
       width: 100%;
@@ -755,7 +836,9 @@ function buildCSS(t) {
       caret-color: ${t.text};
       transition: color 0.3s;
     }
-    textarea::placeholder { color: ${t.dimText}; }
+    textarea::placeholder {
+      color: ${t.dimText};
+    }
     .send-btn {
       width: 34px;
       height: 34px;
@@ -774,7 +857,9 @@ function buildCSS(t) {
       opacity: 0.82;
       transform: translateY(-1px);
     }
-    .send-btn:active:not(:disabled) { transform: scale(0.92); }
+    .send-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
     .send-btn:disabled {
       background: ${t.sendBtnDisabled};
       color: ${t.subText};
@@ -787,7 +872,9 @@ function buildCSS(t) {
       opacity: 1;
       cursor: pointer;
     }
-    .send-btn.stop-mode:hover { opacity: 0.85; }
+    .send-btn.stop-mode:hover {
+      opacity: 0.85;
+    }
     .status-badge {
       display: flex;
       align-items: center;
@@ -819,8 +906,12 @@ function buildCSS(t) {
       animation: none;
     }
     @keyframes spulse {
-      0%,100% { box-shadow:0 0 3px #10a37f66; }
-      50% { box-shadow:0 0 10px #10a37f; }
+      0%,100% {
+        box-shadow:0 0 3px #10a37f66;
+      }
+      50% {
+        box-shadow:0 0 10px #10a37f;
+      }
     }
     .hint {
       text-align: center;
@@ -842,8 +933,12 @@ function buildCSS(t) {
       animation: fadeO 0.2s both;
     }
     @keyframes fadeO {
-      from { opacity:0; }
-      to { opacity:1; }
+      from {
+        opacity:0;
+      }
+      to {
+        opacity:1;
+      }
     }
     .modal {
       background: ${t.modalBg};
@@ -878,20 +973,24 @@ function buildCSS(t) {
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
       transition: color 0.15s, border-color 0.15s;
     }
     .modal-tab.active {
       color: ${t.text};
       border-bottom-color: #ab68ff;
     }
-    .modal-tab:hover { color: ${t.text}; }
+    .modal-tab:hover {
+      color: ${t.text};
+    }
     @keyframes slideU {
-      from { opacity:0; transform:translateY(18px); }
-      to { opacity:1; transform:none; }
+      from {
+        opacity:0;
+        transform:translateY(18px);
+      }
+      to {
+        opacity:1;
+        transform:none;
+      }
     }
     .modal-close {
       position: absolute;
@@ -908,11 +1007,10 @@ function buildCSS(t) {
       align-items: center;
       justify-content: center;
       font-size: 12px;
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.15s;
     }
     .modal-close:hover {
       background: ${t.inputBg};
-      color: ${t.text};
     }
     .modal-eagle {
       font-size: 40px;
@@ -958,7 +1056,9 @@ function buildCSS(t) {
       text-decoration: none;
       transition: opacity 0.15s;
     }
-    .modal-insta:hover { opacity: 0.7; }
+    .modal-insta:hover {
+      opacity: 0.7;
+    }
     .insta-icon {
       width: 18px;
       height: 18px;
@@ -985,7 +1085,9 @@ function buildCSS(t) {
       flex-direction: column;
       gap: 10px;
     }
-    .md-p { margin: 0; }
+    .md-p {
+      margin: 0;
+    }
     .md-h {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
@@ -993,21 +1095,31 @@ function buildCSS(t) {
       line-height: 1.3;
       margin-top: 4px;
     }
-    .md-h3 { font-size: 17px; }
-    .md-h4 { font-size: 16px; }
-    .md-h5 { font-size: 15px; }
+    .md-h3 {
+      font-size: 17px;
+    }
+    .md-h4 {
+      font-size: 16px;
+    }
+    .md-h5 {
+      font-size: 15px;
+    }
     .md-ul, .md-ol {
       padding-left: 22px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .md-ul li, .md-ol li { padding-left: 2px; }
+    .md-ul li, .md-ol li {
+      padding-left: 2px;
+    }
     .md-strong {
       color: ${t.text};
       font-weight: 700;
     }
-    .md-em { font-style: italic; }
+    .md-em {
+      font-style: italic;
+    }
     .md-inline-code {
       display: inline;
       font-family: ui-monospace, Consolas, monospace;
@@ -1097,7 +1209,9 @@ function buildCSS(t) {
       flex-direction: column;
       gap: 6px;
     }
-    .md-blockquote .md-p { margin: 0; }
+    .md-blockquote .md-p {
+      margin: 0;
+    }
     .md-table-wrap {
       overflow-x: auto;
       margin: 2px 0;
@@ -1120,7 +1234,9 @@ function buildCSS(t) {
       color: ${t.text};
       font-weight: 600;
     }
-    .md-table tbody tr:last-child td { border-bottom: none; }
+    .md-table tbody tr:last-child td {
+      border-bottom: none;
+    }
     .md-math-block {
       overflow-x: auto;
       padding: 10px 4px;
@@ -1146,7 +1262,7 @@ function buildCSS(t) {
       border-radius: 50%;
       border: 1px solid ${t.inputBorder};
       background: ${t.modalBg};
-      color: var(--glow);
+      color: ${t.text};
       font-size: 15px;
       cursor: pointer;
       display: flex;
@@ -1156,15 +1272,23 @@ function buildCSS(t) {
       transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
       animation: modeGlow 2.6s ease-in-out infinite;
     }
-    .mode-toggle-btn:hover { transform: translateY(-2px); }
-    .mode-toggle-btn:active { transform: translateY(0) scale(0.94); }
+    .mode-toggle-btn:hover {
+      transform: translateY(-2px);
+    }
+    .mode-toggle-btn:active {
+      transform: translateY(0) scale(0.94);
+    }
     .mode-toggle-btn.open {
       transform: scale(0.92);
       opacity: 0.85;
     }
     @keyframes modeGlow {
-      0%,100% { box-shadow: 0 0 0 3px var(--glow), 0 0 8px var(--glow), 0 2px 8px rgba(0,0,0,0.2); }
-      50% { box-shadow: 0 0 0 3px var(--glow), 0 0 16px var(--glow), 0 2px 8px rgba(0,0,0,0.2); }
+      0%,100% {
+        box-shadow: 0 0 0 3px var(--glow), 0 0 8px var(--glow), 0 2px 8px rgba(0,0,0,0.2);
+      }
+      50% {
+        box-shadow: 0 0 0 3px var(--glow), 0 0 16px var(--glow), 0 2px 8px rgba(0,0,0,0.2);
+      }
     }
     .mode-row {
       position: absolute;
@@ -1182,14 +1306,22 @@ function buildCSS(t) {
       animation: modeRowIn 0.2s cubic-bezier(.2,.8,.3,1) both;
       z-index: 6;
     }
-    .mode-row::-webkit-scrollbar { height: 4px; }
+    .mode-row::-webkit-scrollbar {
+      height: 4px;
+    }
     .mode-row::-webkit-scrollbar-thumb {
       background: ${t.scrollThumb};
       border-radius: 3px;
     }
     @keyframes modeRowIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
     .mode-row-item {
       flex: 1 0 auto;
@@ -1212,7 +1344,9 @@ function buildCSS(t) {
       color: ${t.text};
       transform: translateY(-2px);
     }
-    .mode-row-item:active { transform: translateY(0) scale(0.96); }
+    .mode-row-item:active {
+      transform: translateY(0) scale(0.96);
+    }
     .mode-row-item.active {
       color: ${t.text};
       border-color: transparent;
@@ -1233,11 +1367,14 @@ function buildCSS(t) {
       pointer-events: none;
       user-select: none;
     }
-    .mode-row-item svg {
-      color: var(--glow);
-      transition: transform 0.15s ease;
+    .attach-icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
     }
-    .mode-row-item:hover svg { transform: scale(1.08); }
     .mode-row-label {
       font-size: 10.5px;
       font-weight: 500;
@@ -1264,7 +1401,9 @@ function buildCSS(t) {
       color: ${t.text};
       transform: translateY(-1px);
     }
-    .attach-btn:active { transform: translateY(0) scale(0.94); }
+    .attach-btn:active {
+      transform: translateY(0) scale(0.94);
+    }
     .mic-btn {
       height: 34px;
       min-width: 34px;
@@ -1290,7 +1429,9 @@ function buildCSS(t) {
       color: ${t.text};
       transform: translateY(-1px);
     }
-    .mic-btn:active:not(:disabled) { transform: translateY(0) scale(0.94); }
+    .mic-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.94);
+    }
     .mic-btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
@@ -1368,13 +1509,14 @@ function buildCSS(t) {
       background: transparent;
       color: ${t.subText};
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
       padding: 0 2px;
       flex-shrink: 0;
     }
-    .file-chip-remove:hover { color: ${t.text}; }
+    .file-chip-remove:hover {
+      color: ${t.text};
+    }
     .msg-file-chips {
       display: flex;
       flex-wrap: wrap;
@@ -1429,7 +1571,9 @@ function buildCSS(t) {
       color: ${t.text};
       transform: translateY(-1px);
     }
-    .sources-btn:active { transform: translateY(0) scale(0.94); }
+    .sources-btn:active {
+      transform: translateY(0) scale(0.94);
+    }
     .sources-btn:disabled {
       opacity: 0.4;
       cursor: default;
@@ -1536,11 +1680,7 @@ function buildCSS(t) {
       object-fit: cover;
     }
     .attachment-thumb-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: ${t.subText};
-      position: relative;
+      font-size: 28px;
     }
     .attachment-thumb-snippet {
       position: absolute;
@@ -1563,7 +1703,6 @@ function buildCSS(t) {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
       background: rgba(0,0,0,0.35);
       color: #fff;
       font-size: 11px;
@@ -1571,7 +1710,9 @@ function buildCSS(t) {
       opacity: 0;
       transition: opacity 0.15s ease;
     }
-    .attachment-card:hover .attachment-preview-hint { opacity: 1; }
+    .attachment-card:hover .attachment-preview-hint {
+      opacity: 1;
+    }
     .attachment-card-body {
       padding: 8px 10px 10px;
       display: flex;
@@ -1622,7 +1763,9 @@ function buildCSS(t) {
     }
 
     /* Large single-attachment preview, layered above the gallery */
-    .preview-modal-overlay { z-index: 110; }
+    .preview-modal-overlay {
+      z-index: 110;
+    }
     .preview-modal {
       width: min(720px, 92vw);
       max-height: 86vh;
@@ -1682,17 +1825,14 @@ function buildCSS(t) {
       margin-top: 14px;
     }
 
-    .theme-round-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid ${t.inputBorder}; background: ${t.inputBg}; color: ${t.text}; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.2s ease, border-color 0.2s ease, background 0.3s, color 0.3s; }
-    .theme-round-btn:hover { transform: rotate(15deg) scale(1.06); border-color: #ab68ff; }
-    .theme-round-btn:active { transform: scale(0.94); }
-    @media (max-width: 480px) { .theme-round-btn { width: 32px; height: 32px; } }
-
-    /* Garuda logo replacements for the old eagle emoji */
-    img.splash-eagle { width: 84px; height: auto; font-size: 0; }
-    img.modal-eagle { width: 76px; height: auto; margin: 0 auto 12px; font-size: 0; }
-    img.brand-icon { width: 30px; height: auto; font-size: 0; }
-    img.welcome-eagle { width: 120px; height: auto; margin: 0 auto 20px; font-size: 0; }
-    .bot-avatar img { width: 16px; height: auto; display: block; }
+    /* Garuda logo (PNG) in place of the old 🦅 emoji */
+    .splash-eagle { width: 96px; height: auto; display: block; }
+    .brand-icon { width: 30px; height: auto; display: block; }
+    .welcome-eagle { width: 120px; height: auto; margin-inline: auto; }
+    .modal-eagle { width: 96px; height: auto; margin-inline: auto; }
+    .bot-avatar img { width: 18px; height: auto; display: block; }
+    @media (max-width: 860px) { .welcome-eagle { width: 96px; } }
+    @media (max-width: 480px) { .welcome-eagle { width: 84px; margin-bottom: 14px; } .brand-icon { width: 26px; } }
 
     @media (prefers-reduced-motion: reduce) {
       .shell, .msg-block, .welcome, .welcome-eagle, .brand-icon, .modal, .modal-overlay,
@@ -1703,29 +1843,53 @@ function buildCSS(t) {
     }
 
     @media (max-width: 860px) {
-      .topbar { padding: 10px 14px; }
-      .conversation { padding: 20px 14px 12px; }
-      .input-wrapper { padding: 8px 14px 16px; }
-      .welcome-title { font-size: 24px; }
+      .topbar {
+        padding: 10px 14px;
+      }
+      .conversation {
+        padding: 20px 14px 12px;
+      }
+      .input-wrapper {
+        padding: 8px 14px 16px;
+      }
+      .welcome-title {
+        font-size: 24px;
+      }
       .welcome-eagle {
         font-size: 42px;
         margin-bottom: 14px;
       }
-      .user-pill { max-width: 85%; }
-      .msg-block.bot { gap: 10px; }
+      .user-pill {
+        max-width: 85%;
+      }
+      .msg-block.bot {
+        gap: 10px;
+      }
       .dev-btn {
         padding: 0 12px;
         font-size: 11.5px;
       }
-      .topbar-right { gap: 6px; }
-      .modal { width: min(300px, 88vw); }
-      .account-menu { width: min(220px, 80vw); }
+      .topbar-right {
+        gap: 6px;
+      }
+      .modal {
+        width: min(300px, 88vw);
+      }
+      .account-menu {
+        width: min(220px, 80vw);
+      }
     }
 
     @media (max-width: 480px) {
-      .topbar { padding: 8px 10px; }
-      .brand-name { display: none; }
-      .status-label { display: none; }
+      .topbar {
+        padding: 8px 10px;
+      }
+      .brand-name {
+        display: none;
+      }
+      .status-label {
+        display: none;
+      }
       .status-badge {
         padding: 0 8px;
         height: 28px;
@@ -1735,16 +1899,26 @@ function buildCSS(t) {
         width: 30px;
         height: 30px;
       }
-      .dev-btn { padding: 0 9px; }
-      .conversation { padding: 16px 10px 8px; }
-      .msg-block { padding: 14px 0; }
+      .dev-btn {
+        padding: 0 9px;
+      }
+      .conversation {
+        padding: 16px 10px 8px;
+      }
+      .msg-block {
+        padding: 14px 0;
+      }
       .user-pill {
         max-width: 90%;
         padding: 10px 14px;
         font-size: 14px;
       }
-      .bot-content, textarea { font-size: 14.5px; }
-      .input-wrapper { padding: 8px 10px 14px; }
+      .bot-content, textarea {
+        font-size: 14.5px;
+      }
+      .input-wrapper {
+        padding: 8px 10px 14px;
+      }
       .input-box {
         padding: 10px 10px 10px 14px;
         gap: 6px;
@@ -1761,8 +1935,16 @@ function buildCSS(t) {
         min-width: 66px;
         padding: 8px 6px;
       }
-      .mode-row-label { font-size: 10px; }
-      .welcome-title { font-size: 21px; }
+      .mode-row-icon {
+        width: 22px;
+        height: 22px;
+      }
+      .mode-row-label {
+        font-size: 10px;
+      }
+      .welcome-title {
+        font-size: 21px;
+      }
       .chip {
         padding: 8px 14px;
         font-size: 12.5px;
@@ -1771,148 +1953,67 @@ function buildCSS(t) {
   `;
 }
 
-/* ------------------------------------------------------------------ */
-/* Icons — all share the same outline style: 24×24 viewBox, no fill,   */
-/* 2px round-capped stroke in currentColor (matches ThemeIcon).        */
-/* ------------------------------------------------------------------ */
-const Icon = ({ size = 16, children, ...rest }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    style={{ display: "block", flexShrink: 0 }}
-    aria-hidden="true"
-    {...rest}
-  >
-    {children}
+const SendIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+    <path d="M.5 1.163A1 1 0 0 1 1.97.28l12.868 6.837a1 1 0 0 1 0 1.766L1.969 15.72A1 1 0 0 1 .5 14.836V10.33a1 1 0 0 1 .816-.983L8.5 8 1.316 6.653A1 1 0 0 1 .5 5.67V1.163z"/>
   </svg>
 );
 
-const SendIcon = (p) => (
-  <Icon size={16} {...p}>
-    <path d="M22 2 11 13" />
-    <path d="M22 2l-7 20-4-9-9-4 20-7z" />
-  </Icon>
-);
-const PencilIcon = (p) => (
-  <Icon size={13} {...p}>
-    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-  </Icon>
-);
-const SpeakerIcon = (p) => (
-  <Icon size={13} {...p}>
-    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-  </Icon>
-);
-const MicIcon = (p) => (
-  <Icon size={16} {...p}>
-    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
-    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-    <line x1="12" y1="19" x2="12" y2="22" />
-  </Icon>
-);
-const StopIcon = (p) => (
-  <Icon size={13} {...p}>
-    <rect x="6" y="6" width="12" height="12" rx="2" />
-  </Icon>
-);
-const StopSquareIcon = (p) => (
-  <Icon size={14} {...p}>
-    <rect x="5" y="5" width="14" height="14" rx="3" />
-  </Icon>
-);
-const CopyIcon = (p) => (
-  <Icon size={13} {...p}>
-    <rect x="9" y="9" width="13" height="13" rx="2" />
-    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-  </Icon>
-);
-const CheckIcon = (p) => (
-  <Icon size={13} strokeWidth="2.5" {...p}>
-    <polyline points="20 6 9 17 4 12" />
-  </Icon>
-);
-const RegenerateIcon = (p) => (
-  <Icon size={13} {...p}>
-    <polyline points="1 4 1 10 7 10" />
-    <polyline points="23 20 23 14 17 14" />
-    <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15" />
-  </Icon>
-);
-const MenuIcon = (p) => (
-  <Icon size={16} {...p}>
-    <line x1="3" y1="6" x2="21" y2="6" />
-    <line x1="3" y1="12" x2="21" y2="12" />
-    <line x1="3" y1="18" x2="21" y2="18" />
-  </Icon>
-);
-const CloseIcon = (p) => (
-  <Icon size={13} {...p}>
-    <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="18" />
-  </Icon>
-);
-const PaperclipIcon = (p) => (
-  <Icon size={18} {...p}>
-    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-  </Icon>
-);
-const FolderIcon = (p) => (
-  <Icon size={16} {...p}>
-    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-  </Icon>
-);
-const FileIcon = (p) => (
-  <Icon size={13} {...p}>
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-    <polyline points="14 2 14 8 20 8" />
-  </Icon>
-);
-const ImageIcon = (p) => (
-  <Icon size={13} {...p}>
-    <rect x="3" y="3" width="18" height="18" rx="2" />
-    <circle cx="8.5" cy="8.5" r="1.5" />
-    <polyline points="21 15 16 10 5 21" />
-  </Icon>
-);
-const EyeIcon = (p) => (
-  <Icon size={13} {...p}>
-    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-    <circle cx="12" cy="12" r="3" />
-  </Icon>
-);
-const CodeIcon = (p) => (
-  <Icon size={14} {...p}>
-    <polyline points="16 18 22 12 16 6" />
-    <polyline points="8 6 2 12 8 18" />
-  </Icon>
-);
-const UserIcon = (p) => (
-  <Icon size={14} {...p}>
-    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-    <circle cx="12" cy="7" r="4" />
-  </Icon>
+const PencilIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+  </svg>
 );
 
-const ThemeIcon = ({ isDark }) =>
-  isDark ? (
-    <Icon size={17}>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-    </Icon>
-  ) : (
-    <Icon size={17}>
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-    </Icon>
-  );
+const SpeakerIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M3 9v6h4l5 5V4L7 9H3z"/>
+    <path d="M16.5 12c0-1.77-.77-3.29-2-4.24v8.48c1.23-.95 2-2.47 2-4.24z" opacity="0.9"/>
+    <path d="M14.5 3.23v2.06c2.89 1.15 5 4.14 5 7.71s-2.11 6.56-5 7.71v2.06c4.01-1.24 7-5.06 7-9.77s-2.99-8.53-7-9.77z" opacity="0.6"/>
+  </svg>
+);
+
+const MicIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="9" y="2" width="6" height="12" rx="3"/>
+    <path d="M5 11a7 7 0 0 0 14 0"/>
+    <line x1="12" y1="18" x2="12" y2="22"/>
+  </svg>
+);
+
+const StopIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+    <rect x="6" y="6" width="12" height="12" rx="2"/>
+  </svg>
+);
+
+const CopyIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="9" y="9" width="13" height="13" rx="2"/>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </svg>
+);
+
+const RegenerateIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="1 4 1 10 7 10"/>
+    <polyline points="23 20 23 14 17 14"/>
+    <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/>
+  </svg>
+);
+
+const StopSquareIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+    <rect x="5" y="5" width="14" height="14" rx="3"/>
+  </svg>
+);
 
 function stripMarkdownForSpeech(text) {
   return text
@@ -1938,6 +2039,21 @@ const MODES = [
   { id: "love", label: "Devil Mode", icon: devilModeIcon, glow: "#c74fff" },
   { id: "developer", label: "Developer Mode", icon: developerModeIcon, glow: "#22c55e" },
 ];
+
+// Small emoji icon per file type, used on attachment cards that don't have
+// an image thumbnail of their own.
+function fileEmoji(name = "") {
+  const ext = name.split(".").pop().toLowerCase();
+  const map = {
+    js: "📜", jsx: "📜", ts: "📜", tsx: "📜",
+    py: "🐍", json: "🔧", css: "🎨", html: "🌐",
+    md: "📝", txt: "📄", csv: "📊", xlsx: "📊",
+    pdf: "📕", doc: "📘", docx: "📘",
+    java: "☕", c: "🔩", cpp: "🔩", go: "🐹", rb: "💎", php: "🐘",
+    sql: "🗄️", yaml: "⚙️", yml: "⚙️",
+  };
+  return map[ext] || "📄";
+}
 
 // Pulls out attachment numbers the user references in a message, e.g.
 // "summarize #2", "what's in source 3?", "compare file 1 and file 2".
@@ -1966,12 +2082,7 @@ export default function App() {
   const [loadingStage, setLoadingStage] = useState("");
   const [editingIndex, setEditingIndex] = useState(null);
   const [editDraft, setEditDraft] = useState("");
-  const [isDark, setIsDark] = useState(() => {
-    try { return localStorage.getItem("garuda-theme") !== "light"; } catch { return true; }
-  });
-  useEffect(() => {
-    try { localStorage.setItem("garuda-theme", isDark ? "dark" : "light"); } catch { /* ignore */ }
-  }, [isDark]);
+  const [isDark, setIsDark] = useState(false);
   const [showDev, setShowDev] = useState(false);
   const [devTab, setDevTab] = useState("profile");
   const [isOnline, setIsOnline] = useState(navigator.onLine);
@@ -2010,6 +2121,7 @@ export default function App() {
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
       setAuthChecked(true);
+      window.hideLoader?.(); // fade out the loader from index.html
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, newSession) => {
       setSession(newSession);
@@ -2025,7 +2137,6 @@ export default function App() {
     return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off); };
   }, []);
   const t = isDark ? DARK : LIGHT;
-  const activeMode = MODES.find(m => m.id === mode) || MODES[0];
 
   useEffect(() => {
     if (!session) return;
@@ -2576,7 +2687,7 @@ export default function App() {
     return (
       <div className="splash">
         <style>{buildCSS(t)}</style>
-        <img className="splash-eagle" src={garudaLogo} alt="Garuda AI" />
+        <PhoenixLoader label="Loading Garuda AI" />
       </div>
     );
   }
@@ -2592,18 +2703,14 @@ export default function App() {
       {showDev && (
         <div className="modal-overlay" onClick={() => setShowDev(false)}>
           <div className={`modal ${devTab === "code" ? "wide" : ""}`} onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setShowDev(false)} type="button" aria-label="Close"><CloseIcon /></button>
-            <img className="modal-eagle" src={garudaLogo} alt="Garuda AI" />
+            <button className="modal-close" onClick={() => setShowDev(false)}>✕</button>
+            <img className="modal-eagle" src={logo} alt="Garuda AI" />
             <div className="modal-name">Ritesh Sharma</div>
             <div className="modal-label">Developer · Garuda AI</div>
 
             <div className="modal-tabs">
-              <button className={`modal-tab ${devTab === "profile" ? "active" : ""}`} onClick={() => setDevTab("profile")} type="button">
-                <UserIcon /> Profile
-              </button>
-              <button className={`modal-tab ${devTab === "code" ? "active" : ""}`} onClick={() => setDevTab("code")} type="button">
-                <CodeIcon /> Code Helper
-              </button>
+              <button className={`modal-tab ${devTab === "profile" ? "active" : ""}`} onClick={() => setDevTab("profile")} type="button">Profile</button>
+              <button className={`modal-tab ${devTab === "code" ? "active" : ""}`} onClick={() => setDevTab("code")} type="button">Code Helper</button>
             </div>
 
             {devTab === "profile" ? (
@@ -2634,7 +2741,7 @@ export default function App() {
       {sourcesOpen && (
         <div className="modal-overlay" onClick={() => setSourcesOpen(false)}>
           <div className="modal sources-modal" onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSourcesOpen(false)} type="button" aria-label="Close"><CloseIcon /></button>
+            <button className="modal-close" onClick={() => setSourcesOpen(false)}>✕</button>
             <div className="sources-modal-title">Attachments in this chat</div>
             <div className="sources-modal-sub">Tap a card to preview it large, or "Use" to reference it by number.</div>
             {chatAttachments.length === 0 ? (
@@ -2657,12 +2764,10 @@ export default function App() {
                           {a.content && (
                             <span className="attachment-thumb-snippet">{a.content.slice(0, 400)}</span>
                           )}
-                          <span className="attachment-thumb-icon">
-                            {a.type === "image" ? <ImageIcon size={28} /> : <FileIcon size={28} />}
-                          </span>
+                          <span className="attachment-thumb-icon">{a.type === "image" ? "🖼️" : fileEmoji(a.name)}</span>
                         </>
                       )}
-                      <div className="attachment-preview-hint"><EyeIcon /> Preview</div>
+                      <div className="attachment-preview-hint">🔍 Preview</div>
                     </div>
                     <div className="attachment-card-body">
                       <div className="attachment-card-name">{a.name}</div>
@@ -2694,7 +2799,7 @@ export default function App() {
       {previewAttachment && (
         <div className="modal-overlay preview-modal-overlay" onClick={() => setPreviewAttachment(null)}>
           <div className="modal preview-modal" onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setPreviewAttachment(null)} type="button" aria-label="Close"><CloseIcon /></button>
+            <button className="modal-close" onClick={() => setPreviewAttachment(null)}>✕</button>
             <div className="preview-modal-head">
               <span className="source-num-badge" style={{ position: "static" }}>#{previewAttachment.num}</span>
               <span className="preview-modal-name">{previewAttachment.name}</span>
@@ -2749,8 +2854,8 @@ export default function App() {
         <div className="shell">
         <div className="topbar">
           <div className="brand">
-            <button className="icon-btn sidebar-toggle-btn" onClick={() => setSidebarOpen(v => !v)} title="Toggle sidebar" aria-label="Toggle sidebar" type="button"><MenuIcon /></button>
-            <img className="brand-icon" src={garudaLogo} alt="Garuda AI" />
+            <button className="icon-btn sidebar-toggle-btn" onClick={() => setSidebarOpen(v => !v)} title="Toggle sidebar" type="button">☰</button>
+            <img className="brand-icon" src={logo} alt="" />
             <span className="brand-name">Garuda AI</span>
           </div>
           <div className="topbar-right">
@@ -2758,13 +2863,13 @@ export default function App() {
               <span className={`sdot ${isOnline ? "online" : "offline"}`} />
               <span className="status-label">{isOnline ? "online" : "offline"}</span>
             </div>
-            <button className="theme-round-btn" type="button" onClick={() => setIsDark(d => !d)} aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"} title={isDark ? "Light mode" : "Dark mode"}><ThemeIcon isDark={isDark} /></button>
-            <button className="dev-btn" onClick={() => setShowDev(true)} type="button"><CodeIcon /> Developer</button>
-            <button className="avatar-btn" onClick={() => setShowAccount(v => !v)} type="button">{initial}</button>
+            <button className="icon-btn" onClick={() => setIsDark(d => !d)}>{isDark ? "☀️" : "🌙"}</button>
+            <button className="dev-btn" onClick={() => setShowDev(true)}>Developer</button>
+            <button className="avatar-btn" onClick={() => setShowAccount(v => !v)}>{initial}</button>
             {showAccount && (
               <div className="account-menu" onMouseLeave={() => setShowAccount(false)}>
                 <div className="account-email">{session.user.email}</div>
-                <button className="account-signout" onClick={handleSignOut} type="button">Sign out</button>
+                <button className="account-signout" onClick={handleSignOut}>Sign out</button>
               </div>
             )}
           </div>
@@ -2773,17 +2878,17 @@ export default function App() {
         <div className="conversation">
           {convLoading && (
             <div className="welcome">
-              <img className="welcome-eagle" src={garudaLogo} alt="Garuda AI" />
+              <PhoenixLoader size={96} label="Loading conversation" />
               <div className="welcome-sub">Loading conversation…</div>
             </div>
           )}
           {!convLoading && chat.length === 0 && (
             <div className="welcome">
-              <img className="welcome-eagle" src={garudaLogo} alt="Garuda AI" />
+              <img className="welcome-eagle" src={logo} alt="" />
               <div className="welcome-title">What can I help with?</div>
               <div className="welcome-sub">Garuda AI is ready — ask me anything.</div>
               <div className="chips">
-                {CHIPS.map(c => <button key={c} className="chip" onClick={() => send(c)} type="button">{c}</button>)}
+                {CHIPS.map(c => <button key={c} className="chip" onClick={() => send(c)}>{c}</button>)}
               </div>
             </div>
           )}
@@ -2813,7 +2918,7 @@ export default function App() {
                   </div>
                 ) : (
                   <div className="user-pill-row">
-                    <button className="user-edit-toggle" onClick={() => startEdit(i)} title="Edit message" aria-label="Edit message" type="button">
+                    <button className="user-edit-toggle" onClick={() => startEdit(i)} title="Edit message" type="button">
                       <PencilIcon />
                     </button>
                     <div className="user-pill">
@@ -2825,7 +2930,7 @@ export default function App() {
                             return (
                               <span key={fi} className="msg-file-chip">
                                 {obj.num != null && <span className="source-num-badge">#{obj.num}</span>}
-                                {obj.type === "image" ? <ImageIcon size={12} /> : <FileIcon size={12} />} {obj.name}
+                                {obj.type === "image" ? "🖼️" : "📄"} {obj.name}
                               </span>
                             );
                           })}
@@ -2841,7 +2946,7 @@ export default function App() {
                 )
               ) : (
                 <>
-                  <div className="bot-avatar"><img src={garudaLogo} alt="" /></div>
+                  <div className="bot-avatar"><img src={logo} alt="" /></div>
                   <div className="bot-wrap">
                     <div className="bot-content"><FormattedMessage text={m.text} /></div>
                     <div className="msg-actions">
@@ -2849,7 +2954,6 @@ export default function App() {
                         className={`speak-btn ${speakingIndex === i ? "speaking" : ""}`}
                         onClick={() => toggleSpeak(i, m.text)}
                         title={speakingIndex === i ? "Stop reading" : "Read aloud"}
-                        aria-label={speakingIndex === i ? "Stop reading" : "Read aloud"}
                         type="button"
                       >
                         {speakingIndex === i ? <StopIcon /> : <SpeakerIcon />}
@@ -2858,7 +2962,6 @@ export default function App() {
                         className={`speak-btn ${copiedIndex === i ? "speaking" : ""}`}
                         onClick={() => copyMessage(i, m.text)}
                         title={copiedIndex === i ? "Copied" : "Copy reply"}
-                        aria-label={copiedIndex === i ? "Copied" : "Copy reply"}
                         type="button"
                       >
                         {copiedIndex === i ? <CheckIcon /> : <CopyIcon />}
@@ -2867,7 +2970,6 @@ export default function App() {
                         className="speak-btn"
                         onClick={() => regenerate(i)}
                         title="Regenerate reply"
-                        aria-label="Regenerate reply"
                         type="button"
                         disabled={loading}
                       >
@@ -2882,7 +2984,7 @@ export default function App() {
 
           {loading && (
             <div className="typing-block">
-              <div className="bot-avatar"><img src={garudaLogo} alt="" /></div>
+              <div className="bot-avatar"><img src={logo} alt="" /></div>
               <div className="typing-stage-wrap">
                 <span key={loadingStage} className="typing-stage-text">{loadingStage}</span>
                 <div className="typing-dots">
@@ -2903,10 +3005,10 @@ export default function App() {
                   {f.type === "image" && f.dataUrl ? (
                     <img src={f.dataUrl} alt="" className="file-chip-thumb" />
                   ) : (
-                    <span style={{ display: "flex" }}>{f.type === "image" ? <ImageIcon size={14} /> : <FileIcon size={14} />}</span>
+                    <span>{f.type === "image" ? "⚠️" : "📄"}</span>
                   )}
                   <span className="file-chip-name">{f.error || f.name}</span>
-                  <button type="button" className="file-chip-remove" onClick={() => removeFile(i)} aria-label="Remove file"><CloseIcon size={11} /></button>
+                  <button type="button" className="file-chip-remove" onClick={() => removeFile(i)}>✕</button>
                 </div>
               ))}
             </div>
@@ -2933,12 +3035,17 @@ export default function App() {
               <button
                 type="button"
                 className={`mode-toggle-btn ${modeMenuOpen ? "open" : ""}`}
-                style={{ "--glow": activeMode.glow }}
+                style={{ "--glow": (MODES.find(m => m.id === mode) || MODES[0]).glow }}
                 onClick={() => setModeMenuOpen(v => !v)}
-                title={`Mode: ${activeMode.label} — tap to switch`}
-                aria-label={`Mode: ${activeMode.label}. Tap to switch`}
+                title={`Mode: ${(MODES.find(m => m.id === mode) || MODES[0]).label} — tap to switch`}
+                aria-label={`Mode: ${(MODES.find(m => m.id === mode) || MODES[0]).label}. Tap to switch`}
               >
-                <img className="mode-toggle-icon" src={activeMode.icon} alt="" draggable={false} />
+                <img
+                  className="mode-toggle-icon"
+                  src={(MODES.find(m => m.id === mode) || MODES[0]).icon}
+                  alt=""
+                  draggable={false}
+                />
               </button>
             </div>
             <input
@@ -2956,17 +3063,16 @@ export default function App() {
               aria-label="Attach files"
               onClick={() => fileInputRef.current?.click()}
             >
-              <PaperclipIcon />
+              <img className="attach-icon" src={attachFileIcon} alt="" draggable={false} />
             </button>
             <button
               type="button"
               className="sources-btn"
               title="Attachments in this chat"
-              aria-label="Attachments in this chat"
               onClick={() => setSourcesOpen(true)}
               disabled={chatAttachments.length === 0}
             >
-              <FolderIcon />
+              🗂️
               {chatAttachments.length > 0 && <span className="sources-count">{chatAttachments.length}</span>}
             </button>
             <textarea
@@ -3004,8 +3110,6 @@ export default function App() {
               onClick={() => (loading ? stopGenerating() : send())}
               disabled={!loading && (!hasText || voiceBusy)}
               title={loading ? "Stop generating" : "Send"}
-              aria-label={loading ? "Stop generating" : "Send"}
-              type="button"
             >
               {loading ? <StopSquareIcon /> : <SendIcon />}
             </button>
