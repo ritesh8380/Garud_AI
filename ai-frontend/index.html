@@ -1,13 +1,159 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ai-frontend</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Garuda AI</title>
+<style>
+  /* ===== Pre-React loader overlay (identical rules live in src/phoenix-loader.css) ===== */
+  #page-loader {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    background: #000;
+    transition: opacity .5s ease, visibility .5s ease;
+  }
+  #page-loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .phoenix-loader {
+    --px-duration: 2.8s;
+    display: inline-flex; align-items: center; justify-content: center;
+    contain: layout style paint;
+  }
+  .phoenix-crest { width: 160px; height: 160px; overflow: visible; transform: translateZ(0); }
+  .px-part {
+    will-change: transform, opacity;
+    transform-box: fill-box;
+    animation-duration: var(--px-duration);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-iteration-count: infinite;
+  }
+  .px-emblem-group {
+    transform-origin: 100px 100px;
+    will-change: transform, opacity;
+    animation: pxMasterCycle var(--px-duration) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .px-torso { transform-origin: 50% 62%; animation-name: pxTorsoAnim; }
+  .px-star { transform-origin: 50% 50%; animation-name: pxStarAnim; }
+  .px-wing-right-upper { transform-origin: 8% 72%; animation-name: pxWingRightUpperAnim; }
+  .px-wing-left-upper { transform-origin: 92% 72%; animation-name: pxWingLeftUpperAnim; }
+  .px-wing-right-lower { transform-origin: 10% 42%; animation-name: pxWingRightLowerAnim; }
+  .px-wing-left-lower { transform-origin: 90% 42%; animation-name: pxWingLeftLowerAnim; }
+  .px-base-left { transform-origin: 85% 22%; animation-name: pxBaseLeftAnim; }
+  .px-base-right { transform-origin: 15% 22%; animation-name: pxBaseRightAnim; }
+
+  @keyframes pxMasterCycle {
+    0%, 88% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+    97%, 100% { opacity: 0; transform: translate3d(0,-4px,0) scale(0.93); }
+  }
+  @keyframes pxTorsoAnim {
+    0% { opacity: 0; transform: translate3d(-4px,18px,0) scale(0.72) rotate(-6deg); }
+    15%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxStarAnim {
+    0%, 15% { opacity: 0; transform: translate3d(0,8px,0) scale(0.15) rotate(-35deg); }
+    24% { opacity: 1; transform: translate3d(0,-2px,0) scale(1.18) rotate(3deg); }
+    30%, 64% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+    75% { opacity: 1; transform: translate3d(0,-1.5px,0) scale(1.1) rotate(0deg); }
+    88%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxWingRightUpperAnim {
+    0%, 15% { opacity: 0; transform: translate3d(-14px,10px,0) scale(0.5) rotate(16deg); }
+    30%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxWingLeftUpperAnim {
+    0%, 30% { opacity: 0; transform: translate3d(14px,10px,0) scale(0.5) rotate(-16deg); }
+    45%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxWingRightLowerAnim {
+    0%, 45% { opacity: 0; transform: translate3d(-12px,-4px,0) scale(0.55) rotate(12deg); }
+    61%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxWingLeftLowerAnim {
+    0%, 45% { opacity: 0; transform: translate3d(12px,-4px,0) scale(0.55) rotate(-12deg); }
+    61%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  }
+  @keyframes pxBaseLeftAnim {
+    0%, 47% { opacity: 0; transform: translate3d(10px,-12px,0) scale(0.6); }
+    62%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  }
+  @keyframes pxBaseRightAnim {
+    0%, 47% { opacity: 0; transform: translate3d(-10px,-12px,0) scale(0.6); }
+    62%, 100% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .px-part, .px-emblem-group { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Loader overlay: shown instantly, hidden by App.jsx via window.hideLoader() once auth is checked -->
+<div id="page-loader">
+  <div class="phoenix-loader" role="status" aria-live="polite" aria-label="Loading">
+    <svg class="phoenix-crest" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pxGradTorso" x1="80" y1="132" x2="122" y2="66" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF4D00" /><stop offset="55%" stop-color="#FF6A00" /><stop offset="100%" stop-color="#FF8C00" />
+        </linearGradient>
+        <linearGradient id="pxGradStar" x1="100" y1="30" x2="100" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF9E00" /><stop offset="100%" stop-color="#FF6D00" />
+        </linearGradient>
+        <linearGradient id="pxGradWingRightUpper" x1="112" y1="106" x2="188" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0077FF" /><stop offset="55%" stop-color="#00A8FF" /><stop offset="100%" stop-color="#00D4FF" />
+        </linearGradient>
+        <linearGradient id="pxGradWingRightLower" x1="118" y1="118" x2="174" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0099FF" /><stop offset="100%" stop-color="#00E5FF" />
+        </linearGradient>
+        <linearGradient id="pxGradWingLeftUpper" x1="12" y1="54" x2="88" y2="106" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#8E24AA" /><stop offset="55%" stop-color="#B51FA3" /><stop offset="100%" stop-color="#D81B9C" />
+        </linearGradient>
+        <linearGradient id="pxGradWingLeftLower" x1="26" y1="86" x2="82" y2="118" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#AB1BB5" /><stop offset="100%" stop-color="#E91E8C" />
+        </linearGradient>
+        <linearGradient id="pxGradBase" x1="100" y1="118" x2="100" y2="180" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#00C875" /><stop offset="60%" stop-color="#00D97E" /><stop offset="100%" stop-color="#00E68A" />
+        </linearGradient>
+      </defs>
+      <g class="px-emblem-group">
+        <path class="px-part px-wing-left-upper" d="M84 114C81 104 74 96 58 92C36 87 20 77 12 55C28 67 45 73 63 77C80 81 89 93 87 107C86 110 85 112 84 114Z" fill="url(#pxGradWingLeftUpper)" />
+        <path class="px-part px-wing-left-lower" d="M79 119C76 112 70 107 57 105C41 102 31 96 26 86C38 92 49 94 61 96C73 98 80 106 80 116C80 117 79 118 79 119Z" fill="url(#pxGradWingLeftLower)" />
+        <path class="px-part px-wing-right-upper" d="M116 114C119 104 126 96 142 92C164 87 180 77 188 55C172 67 155 73 137 77C120 81 111 93 113 107C114 110 115 112 116 114Z" fill="url(#pxGradWingRightUpper)" />
+        <path class="px-part px-wing-right-lower" d="M121 119C124 112 130 107 143 105C159 102 169 96 174 86C162 92 151 94 139 96C127 98 120 106 120 116C120 117 121 118 121 119Z" fill="url(#pxGradWingRightLower)" />
+        <path class="px-part px-torso" d="M127 67C108 65 86 71 78 86C91 86 98 92 97 101C96 109 85 116 80 128C88 123 97 116 103 107C107 101 107 95 104 90C108 79 116 72 127 67Z" fill="url(#pxGradTorso)" />
+        <path class="px-part px-star" d="M100 32C102.6 41.2 105.4 44 114.6 46.6C105.4 49.2 102.6 52 100 61.2C97.4 52 94.6 49.2 85.4 46.6C94.6 44 97.4 41.2 100 32Z" fill="url(#pxGradStar)" />
+        <path class="px-part px-base-left" d="M90 117L67 141L83 157C83 153 84 148 86 144L79 138L89 128C91 135 90 144 86 154C85 157 85 160 87 163L100 177L100 163L94 156C99 144 100 132 95 122C93 119 92 118 90 117Z" fill="url(#pxGradBase)" />
+        <path class="px-part px-base-right" d="M110 117L133 141L100 177L100 163L121 141L111 131C109 138 110 146 114 154L108 160C102 148 100 135 105 123C107 120 108 118 110 117Z" fill="url(#pxGradBase)" />
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+
+<script>
+  // Loader stays at least MIN_MS so the animation is seen, then fades out.
+  // App.jsx calls window.hideLoader() when the sign-in check finishes.
+  // A safety timeout removes it anyway so a slow network can never trap the user.
+  (function () {
+    var MIN_MS = 1400, MAX_MS = 10000;
+    var start = Date.now();
+    var loader = document.getElementById("page-loader");
+    var done = false;
+
+    function hideLoader() {
+      if (done || !loader) return;
+      done = true;
+      var wait = Math.max(0, MIN_MS - (Date.now() - start));
+      setTimeout(function () {
+        loader.classList.add("hide");
+        setTimeout(function () { loader.remove(); }, 600);
+      }, wait);
+    }
+    window.hideLoader = hideLoader;
+    setTimeout(hideLoader, MAX_MS);
+  })();
+</script>
+</body>
 </html>
